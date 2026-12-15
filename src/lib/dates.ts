@@ -93,3 +93,27 @@ export function formatMinutes(min: number) {
 function capitalize(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
+
+/** Jour au format YYYY-MM-DD (heure de Paris). */
+export function dayKey(d: Date = new Date()) {
+  const p = parts(d);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${p.year}-${pad(p.month)}-${pad(p.day)}`;
+}
+
+export function isDayKey(s: unknown): s is string {
+  return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
+}
+
+/** Décale un jour YYYY-MM-DD de n jours. */
+export function shiftDay(key: string, n: number) {
+  const [y, m, d] = key.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + n));
+  return dt.toISOString().slice(0, 10);
+}
+
+/** Date (midi, Paris) correspondant à un jour YYYY-MM-DD, pour l'affichage. */
+export function dayToDate(key: string) {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d, 11));
+}

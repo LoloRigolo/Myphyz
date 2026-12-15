@@ -1,12 +1,14 @@
 import { and, desc, eq, isNotNull } from "drizzle-orm";
-import { ArrowRight, Flame, Play } from "lucide-react";
+import { Apple, ArrowRight, Flame, Play, Scale } from "lucide-react";
 import Link from "next/link";
 import { WorkoutRow } from "@/components/history/workout-row";
 import { StartButton } from "@/components/start-button";
 import { Card, LinkButton, Stat } from "@/components/ui";
 import { db } from "@/db";
 import { program, workout } from "@/db/schema";
-import { addDays, startOfWeek } from "@/lib/dates";
+import { addDays, dayKey, startOfWeek } from "@/lib/dates";
+import { fmt } from "@/lib/nutrition";
+import { dayLog, getProfile, latestWeight } from "@/lib/nutrition-queries";
 import { formatVolume } from "@/lib/metrics";
 import { getActiveWorkout, recentFeed, workoutsWithTotals } from "@/lib/queries";
 import { FeedRow } from "@/components/friends/feed-item";
@@ -14,7 +16,8 @@ import { requireUser } from "@/lib/session";
 
 export default async function Dashboard() {
   const user = await requireUser();
-  const [active, latest, dates, programs, feed] = await Promise.all([
+  const today = dayKey();
+  const [active, latest, dates, programs, feed, food, profile, weight] = await Promise.all([
     getActiveWorkout(user.id),
     workoutsWithTotals(user.id, { limit: 20 }),
     db
@@ -29,6 +32,9 @@ export default async function Dashboard() {
       with: { items: { columns: { id: true } } },
     }),
     recentFeed(4, user.id),
+    dayLog(user.id, today),
+    getProfile(user.id),
+    latestWeight(user.id),
   ]);
 
   const now = new Date();
@@ -80,6 +86,43 @@ export default async function Dashboard() {
           sub={streak ? "semaines d'affilée" : "Lance-toi cette semaine"}
         />
       </div>
+
+      <Link
+        href="/nutrition"
+        className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-line bg-surface p-4 transition-colors hover:border-accent/30"
+      >
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+          <Apple className="h-5 w-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-muted">Nutrition du jour</p>
+          <p className="font-display text-2xl font-bold leading-tight tabular">
+            {fmt(food.totals.kcal)}
+            {profile && <span className="text-base font-semibold text-muted"> / {fmt(profile.targetKcal)}</span>}
+            <span className="ml-1 text-base font-semibold text-muted">kcal</span>
+          </p>
+          {profile && (
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
+              <div
+                className={food.totals.kcal > profile.targetKcal ? "h-full rounded-full bg-warn" : "h-full rounded-full bg-accent"}
+                style={{ width: `${Math.min(100, (food.totals.kcal / profile.targetKcal) * 100)}%` }}
+              />
+            </div>
+          )}
+        </div>
+        {weight && (
+          <div className="shrink-0 border-l border-line pl-4 text-right">
+            <p className="flex items-center justify-end gap-1 text-[11px] font-medium uppercase tracking-wider text-muted">
+              <Scale className="h-3 w-3" /> Poids
+            </p>
+            <p className="font-display text-2xl font-bold leading-tight tabular">
+              {fmt(weight.weightKg, 1)}
+              <span className="ml-0.5 text-sm font-semibold text-muted">kg</span>
+            </p>
+          </div>
+        )}
+        <ArrowRight className="h-4 w-4 shrink-0 text-faint transition-transform group-hover:translate-x-1" />
+      </Link>
 
       {!active && (
         <section>
