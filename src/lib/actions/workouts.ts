@@ -131,7 +131,7 @@ export async function startWorkout(
 export async function addWorkoutExercises(
   workoutId: string,
   exerciseIds: string[],
-): Promise<ActionResult<WorkoutExerciseWithSets[]>> {
+): Promise<ActionResult<{ items: WorkoutExerciseWithSets[]; prev: Record<string, PrevSet[]> }>> {
   const user = await requireUser();
   const w = await ownWorkout(workoutId, user.id);
   if (!w) return { ok: false, error: "Séance introuvable" };
@@ -170,7 +170,7 @@ export async function addWorkoutExercises(
     await db.batch([db.insert(workoutExercise).values(we), db.insert(workoutSet).values(sets)]);
     created.push({ ...we, sets });
   }
-  return { ok: true, data: created };
+  return { ok: true, data: { items: created, prev: Object.fromEntries(prev) } };
 }
 
 export async function removeWorkoutExercise(weId: string): Promise<ActionResult> {
