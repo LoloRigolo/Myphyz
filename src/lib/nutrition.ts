@@ -126,3 +126,28 @@ export function computeTdee(i: TdeeInput) {
 export function ageFromBirthYear(year: number, now = new Date()) {
   return now.getFullYear() - year;
 }
+
+/** Aliment tel que manipulé côté client. */
+export type FoodItem = FoodNutrients & {
+  id: string;
+  name: string;
+  brand: string | null;
+  barcode: string | null;
+  imageUrl: string | null;
+};
+
+/** Brouillon Open Food Facts (pas encore dans la bibliothèque). */
+export type FoodDraft = Omit<FoodItem, "id"> & {
+  barcode: string;
+  sugars: number | null;
+  salt: number | null;
+  source: "off" | "manual";
+};
+
+export function normalizeText(s: string) {
+  return s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .trim();
+}
