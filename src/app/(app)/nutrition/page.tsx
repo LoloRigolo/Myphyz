@@ -15,7 +15,9 @@ import { requireUser } from "@/lib/session";
 
 export const metadata = { title: "Nutrition" };
 
-const dayFmt = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Paris" });
+const weekdayFmt = new Intl.DateTimeFormat("fr-FR", { weekday: "long", timeZone: "Europe/Paris" });
+const dateFmt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" });
+const dateYearFmt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
 const shortFmt = new Intl.DateTimeFormat("fr-FR", { weekday: "short", timeZone: "Europe/Paris" });
 const tipFmt = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "short", timeZone: "Europe/Paris" });
 
@@ -46,7 +48,9 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
   const previous = current ? (weights[1] ?? null) : (weights[0] ?? null);
   const remaining = profile ? profile.targetKcal - t.kcal : null;
   const kcalPct = profile ? Math.min(1, t.kcal / profile.targetKcal) : 0;
-  const label = isToday ? "Aujourd'hui" : day === shiftDay(today, -1) ? "Hier" : dayFmt.format(dayToDate(day));
+  // Titre court (jour de la semaine), date complète en dessous
+  const label = isToday ? "Aujourd'hui" : day === shiftDay(today, -1) ? "Hier" : weekdayFmt.format(dayToDate(day));
+  const dateLabel = (day.slice(0, 4) === today.slice(0, 4) ? dateFmt : dateYearFmt).format(dayToDate(day));
 
   const weekData = Array.from({ length: 7 }, (_, i) => {
     const d = shiftDay(weekFrom, i);
@@ -74,6 +78,7 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
         </Link>
         <div className="min-w-0 text-center">
           <h1 className="font-display text-4xl font-bold uppercase leading-none first-letter:uppercase">{label}</h1>
+          <p className="mt-1 text-sm text-muted">{dateLabel}</p>
           {!isToday && (
             <Link href="/nutrition" className="text-xs text-accent">
               Revenir à aujourd&apos;hui
