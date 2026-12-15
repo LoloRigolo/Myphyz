@@ -1,7 +1,7 @@
 import { and, asc, eq } from "drizzle-orm";
 import { ChevronRight, Dumbbell, Plus } from "lucide-react";
 import Link from "next/link";
-import { MetricBadges } from "@/components/exercises/metric-badges";
+import { MetricBadgesInline } from "@/components/metric-badges-inline";
 import { SeedButton } from "@/components/exercises/seed-button";
 import { Card, EmptyState, LinkButton, PageHeader } from "@/components/ui";
 import { db } from "@/db";
@@ -71,7 +71,7 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/exerci
                       <p className="font-medium truncate">{ex.name}</p>
                       <p className="text-xs text-faint">{muscleLabel(ex.muscle)}</p>
                     </div>
-                    <MetricBadges metrics={ex.metrics} />
+                    <MetricBadgesInline metrics={ex.metrics} />
                     <ChevronRight className="h-4 w-4 text-faint" />
                   </Link>
                 ))}
