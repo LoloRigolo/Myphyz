@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Dumbbell, History, Home, ListChecks, LogOut, Users } from "lucide-react";
+import { Apple, BarChart3, Dumbbell, History, Home, ListChecks, LogOut, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { cn, Logo } from "@/components/ui";
@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/", label: "Accueil", icon: Home },
   { href: "/programs", label: "Programmes", icon: ListChecks },
   { href: "/exercises", label: "Exos", icon: Dumbbell },
+  { href: "/nutrition", label: "Nutrition", icon: Apple },
   { href: "/history", label: "Historique", icon: History },
   { href: "/stats", label: "Stats", icon: BarChart3 },
 ];
@@ -81,7 +82,7 @@ export function BottomNav() {
   if (pathname.startsWith("/workout/")) return null;
   return (
     <nav className="md:hidden fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-bg/90 backdrop-blur-xl pb-safe">
-      <div className="grid grid-cols-5">
+      <div className="grid grid-cols-6">
         {LINKS.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href);
           return (
@@ -89,12 +90,12 @@ export function BottomNav() {
               key={href}
               href={href}
               className={cn(
-                "flex flex-col items-center gap-1 py-2.5 text-[10px] font-medium transition-colors",
+                "flex min-w-0 flex-col items-center gap-1 py-2.5 text-[10px] font-medium tracking-tight transition-colors",
                 active ? "text-accent" : "text-faint",
               )}
             >
               <Icon className="h-5 w-5" strokeWidth={active ? 2.4 : 2} />
-              {label}
+              <span className="max-w-full truncate">{label}</span>
             </Link>
           );
         })}
