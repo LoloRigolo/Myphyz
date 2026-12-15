@@ -8,12 +8,13 @@ import { db } from "@/db";
 import { program, workout } from "@/db/schema";
 import { addDays, startOfWeek } from "@/lib/dates";
 import { formatVolume } from "@/lib/metrics";
-import { getActiveWorkout, workoutsWithTotals } from "@/lib/queries";
+import { getActiveWorkout, recentFeed, workoutsWithTotals } from "@/lib/queries";
+import { FeedRow } from "@/components/friends/feed-item";
 import { requireUser } from "@/lib/session";
 
 export default async function Dashboard() {
   const user = await requireUser();
-  const [active, latest, dates, programs] = await Promise.all([
+  const [active, latest, dates, programs, feed] = await Promise.all([
     getActiveWorkout(user.id),
     workoutsWithTotals(user.id, { limit: 20 }),
     db
@@ -27,6 +28,7 @@ export default async function Dashboard() {
       limit: 4,
       with: { items: { columns: { id: true } } },
     }),
+    recentFeed(4, user.id),
   ]);
 
   const now = new Date();
@@ -124,6 +126,17 @@ export default async function Dashboard() {
           </Card>
         )}
       </section>
+
+      {feed.length > 0 && (
+        <section>
+          <SectionTitle title="Chez les potes" href="/friends" link="Classement" />
+          <Card className="divide-y divide-line overflow-hidden">
+            {feed.map((f) => (
+              <FeedRow key={f.id} item={f} meId={user.id} />
+            ))}
+          </Card>
+        </section>
+      )}
     </div>
   );
 }

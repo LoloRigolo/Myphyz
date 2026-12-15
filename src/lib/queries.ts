@@ -102,3 +102,37 @@ export async function workoutsWithTotals(userId: string, opts: { limit?: number;
   });
 }
 export type WorkoutListItem = Awaited<ReturnType<typeof workoutsWithTotals>>[number];
+
+/** Dernières séances terminées de tout le monde (fil d'activité entre potes). */
+export async function recentFeed(limit = 15, excludeUserId?: string) {
+  const rows = await db.query.workout.findMany({
+    where: (w, { and, isNotNull, ne }) =>
+      and(isNotNull(w.endedAt), excludeUserId ? ne(w.userId, excludeUserId) : undefined),
+    orderBy: (w, { desc }) => [desc(w.startedAt)],
+    limit,
+    with: {
+      user: { columns: { id: true, name: true } },
+      exercises: {
+        orderBy: (t, { asc }) => [asc(t.position)],
+        with: { exercise: { columns: { name: true } }, sets: { where: (s, { eq }) => eq(s.done, true) } },
+      },
+    },
+  });
+  return rows.map((w) => {
+    const sets = w.exercises.flatMap((e) => e.sets);
+    return {
+      id: w.id,
+      user: w.user,
+      name: w.name,
+      startedAt: w.startedAt,
+      endedAt: w.endedAt!,
+      rating: w.rating,
+      notes: w.notes,
+      exerciseNames: w.exercises.filter((e) => e.sets.length).map((e) => e.exercise.name),
+      setCount: sets.length,
+      reps: sets.reduce((n, s) => n + (s.reps ?? 0), 0),
+      volume: sets.reduce((v, s) => v + (s.weight && s.reps ? s.weight * s.reps : 0), 0),
+    };
+  });
+}
+export type FeedItem = Awaited<ReturnType<typeof recentFeed>>[number];
