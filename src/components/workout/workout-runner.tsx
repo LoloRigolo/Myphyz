@@ -96,7 +96,9 @@ export function WorkoutRunner({
   const [finishOpen, setFinishOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(0);
-  const lib = new Map(library.map((e) => [e.id, e]));
+  // Exos créés à la volée depuis le sélecteur, en attendant le prochain rendu serveur
+  const [created, setCreated] = useState<LibraryExercise[]>([]);
+  const lib = new Map([...created, ...library].map((e) => [e.id, e]));
 
   /* ---------------- sauvegarde différée des séries ---------------- */
   const pending = useRef(new Map<string, SetValues & { done: boolean }>());
@@ -323,8 +325,9 @@ export function WorkoutRunner({
       <ExercisePicker
         open={pickerOpen}
         onClose={() => setPickerOpen(false)}
-        exercises={library.filter((e) => !e.archived)}
+        exercises={[...lib.values()].filter((e) => !e.archived)}
         onPick={onAddExercises}
+        onCreated={(ex) => setCreated((l) => [...l, ex])}
       />
 
       <FinishSheet

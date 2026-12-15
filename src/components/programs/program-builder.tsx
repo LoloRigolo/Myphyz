@@ -2,7 +2,7 @@
 
 import { ArrowDown, ArrowUp, Copy, Minus, Play, Plus, StickyNote, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { ExercisePicker, type PickerExercise } from "@/components/exercise-picker";
 import { NumInput } from "@/components/num-input";
 import { Button, Card, cn, EmptyState, Field, Input, Textarea } from "@/components/ui";
@@ -47,7 +47,12 @@ export function ProgramBuilder({
   const [error, setError] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
   const [pending, start] = useTransition();
-  const byId = new Map(exercises.map((e) => [e.id, e]));
+  // Exos créés à la volée depuis le sélecteur, en attendant le prochain rendu serveur
+  const [created, setCreated] = useState<(PickerExercise & { defaultRestSec: number })[]>([]);
+  const createdRef = useRef(new Map<string, PickerExercise & { defaultRestSec: number }>());
+  const allExercises = [...exercises, ...created.filter((c) => !exercises.some((e) => e.id === c.id))];
+  const byId = new Map(allExercises.map((e) => [e.id, e]));
+  const lookup = (id: string) => byId.get(id) ?? createdRef.current.get(id);
 
   const update = (key: string, patch: Partial<Item>) => {
     setDirty(true);
@@ -71,8 +76,8 @@ export function ProgramBuilder({
       ...ids.map((exerciseId) => ({
         key: crypto.randomUUID(),
         exerciseId,
-        sets: byId.get(exerciseId)?.metrics.distance ? 1 : 3,
-        targetReps: byId.get(exerciseId)?.metrics.reps ? 10 : null,
+        sets: lookup(exerciseId)?.metrics.distance ? 1 : 3,
+        targetReps: lookup(exerciseId)?.metrics.reps ? 10 : null,
         targetWeight: null,
         targetDuration: null,
         targetDistance: null,
@@ -148,7 +153,7 @@ export function ProgramBuilder({
           }
         >
           {exercises.length === 0
-            ? "Ta bibliothèque est vide : crée d'abord quelques exercices."
+            ? "Ta bibliothèque est vide : crée tes exos directement depuis « Ajouter des exos »."
             : "Ajoute les exercices de la séance dans l'ordre où tu les fais."}
         </EmptyState>
       ) : (
@@ -240,7 +245,16 @@ export function ProgramBuilder({
         )}
       </div>
 
-      <ExercisePicker open={pickerOpen} onClose={() => setPickerOpen(false)} exercises={exercises} onPick={add} />
+      <ExercisePicker
+        open={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        exercises={allExercises}
+        onPick={add}
+        onCreated={(ex) => {
+          createdRef.current.set(ex.id, ex);
+          setCreated((l) => [...l, ex]);
+        }}
+      />
     </div>
   );
 }
