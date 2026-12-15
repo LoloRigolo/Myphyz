@@ -1,4 +1,5 @@
 import { z } from "zod";
+import "./zod-fr";
 
 export const metricsSchema = z
   .object({

@@ -1,9 +1,11 @@
 import { and, asc, eq, or } from "drizzle-orm";
 import { notFound } from "next/navigation";
+import { CopyButton } from "@/components/copy-button";
 import { ProgramBuilder } from "@/components/programs/program-builder";
 import { PageHeader } from "@/components/ui";
 import { db } from "@/db";
 import { exercise, program } from "@/db/schema";
+import { programsToJson } from "@/lib/program-json";
 import { requireUser } from "@/lib/session";
 
 export default async function EditProgramPage({ params }: PageProps<"/programs/[id]">) {
@@ -11,7 +13,12 @@ export default async function EditProgramPage({ params }: PageProps<"/programs/[
   const { id } = await params;
   const p = await db.query.program.findFirst({
     where: and(eq(program.id, id), eq(program.userId, user.id)),
-    with: { items: { orderBy: (t, { asc }) => [asc(t.position)] } },
+    with: {
+      items: {
+        orderBy: (t, { asc }) => [asc(t.position)],
+        with: { exercise: { columns: { name: true, muscle: true, metrics: true, defaultRestSec: true } } },
+      },
+    },
   });
   if (!p) notFound();
 
@@ -28,7 +35,11 @@ export default async function EditProgramPage({ params }: PageProps<"/programs/[
 
   return (
     <div className="max-w-3xl">
-      <PageHeader kicker="Programme" title={p.name} />
+      <PageHeader
+        kicker="Programme"
+        title={p.name}
+        action={<CopyButton text={programsToJson([p])} label="JSON" copiedLabel="Copié" variant="ghost" size="sm" />}
+      />
       <ProgramBuilder
         key={p.updatedAt.getTime()}
         exercises={exercises}
@@ -36,7 +47,7 @@ export default async function EditProgramPage({ params }: PageProps<"/programs/[
           id: p.id,
           name: p.name,
           description: p.description,
-          items: p.items.map(({ id: _id, programId: _p, position: _pos, ...rest }) => rest),
+          items: p.items.map(({ id: _id, programId: _p, position: _pos, exercise: _e, ...rest }) => rest),
         }}
       />
     </div>
