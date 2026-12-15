@@ -34,7 +34,7 @@ export function RestTimer({ rest, onChange }: { rest: Rest | null; onChange: (r:
     onChange({ ...rest, endAt: Math.max(Date.now(), rest.endAt + d * 1000), total: Math.max(1, rest.total + d) });
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none">
+    <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none">
       <div
         className={cn(
           "pointer-events-auto mx-auto max-w-md overflow-hidden rounded-2xl border shadow-2xl backdrop-blur-xl transition-colors",

@@ -78,8 +78,6 @@ export function TopBar({ userName }: { userName: string }) {
 
 export function BottomNav() {
   const pathname = usePathname();
-  // pas de barre du bas pendant une séance : place au déroulé
-  if (pathname.startsWith("/workout/")) return null;
   return (
     <nav className="md:hidden fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-bg/90 backdrop-blur-xl pb-safe">
       <div className="grid grid-cols-6">
