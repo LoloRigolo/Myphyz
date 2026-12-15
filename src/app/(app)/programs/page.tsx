@@ -1,11 +1,13 @@
 import { desc, eq, isNotNull, and, max } from "drizzle-orm";
-import { ListChecks, Plus } from "lucide-react";
+import { FileDown, ListChecks, Plus } from "lucide-react";
+import { CopyButton } from "@/components/copy-button";
 import Link from "next/link";
 import { StartButton } from "@/components/start-button";
 import { Card, EmptyState, LinkButton, PageHeader } from "@/components/ui";
 import { db } from "@/db";
 import { program, workout } from "@/db/schema";
 import { relativeDay } from "@/lib/dates";
+import { programsToJson } from "@/lib/program-json";
 import { requireUser } from "@/lib/session";
 
 export const metadata = { title: "Programmes" };
@@ -19,7 +21,7 @@ export default async function ProgramsPage() {
       with: {
         items: {
           orderBy: (t, { asc }) => [asc(t.position)],
-          with: { exercise: { columns: { name: true } } },
+          with: { exercise: { columns: { name: true, muscle: true, metrics: true, defaultRestSec: true } } },
         },
       },
     }),
@@ -37,9 +39,14 @@ export default async function ProgramsPage() {
         kicker="Tes séances types"
         title="Programmes"
         action={
-          <LinkButton href="/programs/new">
-            <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Nouveau</span>
-          </LinkButton>
+          <div className="flex gap-2">
+            <LinkButton href="/programs/import" variant="secondary" title="Importer du JSON / générer avec une IA">
+              <FileDown className="h-4 w-4" /> <span className="hidden sm:inline">Importer</span>
+            </LinkButton>
+            <LinkButton href="/programs/new">
+              <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Nouveau</span>
+            </LinkButton>
+          </div>
         }
       />
 
@@ -50,7 +57,10 @@ export default async function ProgramsPage() {
           action={
             <div className="flex flex-col sm:flex-row gap-2">
               <LinkButton href="/programs/new">Écrire mon premier prog</LinkButton>
-              <StartButton programId={null} label="Séance libre" variant="secondary" />
+              <LinkButton href="/programs/import" variant="secondary">
+                Générer avec une IA
+              </LinkButton>
+              <StartButton programId={null} label="Séance libre" variant="outline" />
             </div>
           }
         >
@@ -92,6 +102,15 @@ export default async function ProgramsPage() {
             <p className="text-sm text-muted">Pas envie de suivre un prog aujourd&apos;hui ?</p>
             <StartButton programId={null} label="Séance libre" variant="outline" />
           </Card>
+          <div className="sm:col-span-2 flex justify-end">
+            <CopyButton
+              text={programsToJson(programs)}
+              label="Copier tous mes programmes en JSON"
+              copiedLabel="JSON copié"
+              variant="ghost"
+              size="sm"
+            />
+          </div>
         </div>
       )}
     </>
