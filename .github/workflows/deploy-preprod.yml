@@ -1,0 +1,61 @@
+name: Deploy preprod
+
+# Déploie la branche dev en preview Vercel (base Turso myphyz-preprod),
+# puis pointe l'URL fixe https://myphyz-preprod.vercel.app dessus.
+# Les variables viennent de l'environnement "Preview" de Vercel : jamais la base de prod.
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-preprod
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  PREPROD_DOMAIN: myphyz-preprod.vercel.app
+
+jobs:
+  checks:
+    name: Lint & types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+
+  deploy:
+    name: Vercel preprod
+    needs: checks
+    runs-on: ubuntu-latest
+    environment:
+      name: preprod
+      url: https://${{ env.PREPROD_DOMAIN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Récupère la config et les variables Preview de Vercel
+        run: npx vercel@latest pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
+
+      # `pnpm build` applique les migrations sur la base Turso de preprod avant `next build`
+      - name: Build
+        run: npx vercel@latest build --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy
+        run: |
+          url=$(npx vercel@latest deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }})
+          npx vercel@latest alias set "$url" "$PREPROD_DOMAIN" --token=${{ secrets.VERCEL_TOKEN }} --scope=${{ secrets.VERCEL_ORG_ID }}
+          echo "Déployé : $url → https://$PREPROD_DOMAIN" >> "$GITHUB_STEP_SUMMARY"
