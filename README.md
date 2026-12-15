@@ -39,24 +39,45 @@ En local, `TURSO_DATABASE_URL=file:local.db` suffit : pas besoin de compte Turso
 
 ## Déploiement (Vercel + Turso)
 
-1. **Crée les bases Turso** : une pour la production, une pour les previews (branche `dev`), pour ne jamais tester sur les vraies données.
+La prod se déploie **uniquement depuis `main`**, via GitHub Actions (`.github/workflows/deploy.yml`) :
+lint + types, puis `vercel build` (qui applique les migrations Turso) et `vercel deploy --prod`.
+Les déploiements Git automatiques de Vercel sont coupés (`vercel.json`) : aucune autre branche ne part sur Vercel.
+
+Workflow : on développe sur `dev` et on teste en local (`pnpm dev`), puis on merge dans `main` → déploiement en prod.
+
+### Mise en place (une seule fois)
+
+1. **Base Turso de prod**
    ```bash
    turso db create myphyz
-   turso db create myphyz-preview
    turso db show myphyz --url        # → TURSO_DATABASE_URL
    turso db tokens create myphyz     # → TURSO_AUTH_TOKEN
    ```
-2. **Importe le repo dans Vercel** (preset Next.js, rien à changer dans les commandes).
-3. **Variables d'environnement** (Settings → Environment Variables) :
+2. **Projet Vercel** : crée-le (import du repo ou `npx vercel link` en local), preset Next.js.
+3. **Variables d'environnement Vercel** (Settings → Environment Variables, environnement *Production*) :
 
-   | Variable | Production | Preview |
-   | --- | --- | --- |
-   | `TURSO_DATABASE_URL` | URL de `myphyz` | URL de `myphyz-preview` |
-   | `TURSO_AUTH_TOKEN` | token de `myphyz` | token de `myphyz-preview` |
-   | `BETTER_AUTH_SECRET` | `openssl rand -base64 32` | un autre secret |
-   | `BETTER_AUTH_URL` | `https://ton-domaine` | *(laisser vide)* |
-   | `SIGNUP_CODE` | ton code d'invitation | idem ou vide |
+   | Variable | Valeur |
+   | --- | --- |
+   | `TURSO_DATABASE_URL` | URL de la base |
+   | `TURSO_AUTH_TOKEN` | token de la base |
+   | `BETTER_AUTH_SECRET` | `openssl rand -base64 32` |
+   | `BETTER_AUTH_URL` | `https://ton-domaine` |
+   | `SIGNUP_CODE` | ton code d'invitation |
 
-   En preview, laisse `BETTER_AUTH_URL` vide : les URL de preview sont autorisées automatiquement via les variables système Vercel (`VERCEL_URL`, `VERCEL_BRANCH_URL`).
+   Ne coche pas « Sensitive » sur `TURSO_*` : le workflow doit pouvoir les récupérer (`vercel pull`) pour lancer les migrations pendant le build.
+4. **Secrets GitHub** (repo → Settings → Secrets and variables → Actions) :
 
-4. **Workflow** : on développe sur `dev` → Vercel crée une preview → on teste → on merge dans `main` → production.
+   | Secret | Où le trouver |
+   | --- | --- |
+   | `VERCEL_TOKEN` | vercel.com → Account Settings → Tokens |
+   | `VERCEL_ORG_ID` | `.vercel/project.json` après `npx vercel link` (`orgId`) |
+   | `VERCEL_PROJECT_ID` | `.vercel/project.json` (`projectId`) |
+
+   Avec le CLI `gh` :
+   ```bash
+   gh secret set VERCEL_TOKEN
+   gh secret set VERCEL_ORG_ID --body "<orgId>"
+   gh secret set VERCEL_PROJECT_ID --body "<projectId>"
+   ```
+
+Le workflow peut aussi être relancé à la main depuis l'onglet *Actions* (« Run workflow »).
