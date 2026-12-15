@@ -67,3 +67,38 @@ export async function getActiveWorkout(userId: string) {
     columns: { id: true, name: true, startedAt: true },
   });
 }
+
+/** Séances terminées d'un utilisateur avec leurs totaux (séries validées, volume, reps). */
+export async function workoutsWithTotals(userId: string, opts: { limit?: number; offset?: number } = {}) {
+  const rows = await db.query.workout.findMany({
+    where: (w, { and, eq, isNotNull }) => and(eq(w.userId, userId), isNotNull(w.endedAt)),
+    orderBy: (w, { desc }) => [desc(w.startedAt)],
+    limit: opts.limit,
+    offset: opts.offset,
+    with: {
+      exercises: {
+        orderBy: (t, { asc }) => [asc(t.position)],
+        with: {
+          exercise: { columns: { name: true } },
+          sets: { where: (s, { eq }) => eq(s.done, true) },
+        },
+      },
+    },
+  });
+  return rows.map((w) => {
+    const sets = w.exercises.flatMap((e) => e.sets);
+    return {
+      id: w.id,
+      name: w.name,
+      startedAt: w.startedAt,
+      endedAt: w.endedAt!,
+      rating: w.rating,
+      notes: w.notes,
+      exerciseNames: w.exercises.filter((e) => e.sets.length).map((e) => e.exercise.name),
+      setCount: sets.length,
+      reps: sets.reduce((n, s) => n + (s.reps ?? 0), 0),
+      volume: sets.reduce((v, s) => v + (s.weight && s.reps ? s.weight * s.reps : 0), 0),
+    };
+  });
+}
+export type WorkoutListItem = Awaited<ReturnType<typeof workoutsWithTotals>>[number];
