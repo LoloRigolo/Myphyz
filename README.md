@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Myphyz
 
-## Getting Started
+Carnet de muscu entre potes : on écrit ses programmes, on suit sa séance en direct (chrono de repos, séries pré-remplies), et on regarde ses stats et celles des autres.
 
-First, run the development server:
+**Stack** : Next.js 16 (App Router, Server Actions) · Turso (libSQL) · Drizzle ORM · Better Auth · Tailwind CSS 4
+
+## Fonctionnalités
+
+- **Exercices** avec des mesures au choix et l'unité de ton choix : reps, charge (kg / lb), durée (s / min), distance (m / km), ou une mesure perso (cal, étages…). Les valeurs sont stockées en unités de base : changer l'unité d'un exo convertit tout son historique.
+- **Programmes** : séances types avec séries, objectifs et repos par exo.
+- **Séance en direct** : séries pré-remplies (objectif du programme, sinon ta dernière perf), colonne « précédent », ✓ pour valider « comme prévu », chrono de repos (bip + vibration), sauvegarde automatique, écran qui reste allumé.
+- **Historique**, avec possibilité d'ajouter une séance oubliée après coup.
+- **Stats** : séances et volume par semaine, séries par muscle, records, courbe de progression par exo (1RM estimé, charge, reps, durée ou distance selon l'exo).
+- **Potes** : classement de la semaine, fil d'activité, profils, copie des programmes des autres.
+
+> Tous les inscrits voient les séances de tout le monde : c'est fait pour un petit groupe. Mets un `SIGNUP_CODE` pour que seuls tes potes puissent s'inscrire.
+
+## En local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local   # puis génère BETTER_AUTH_SECRET
+cp .env.local .env           # drizzle-kit et le script de migration lisent .env
+pnpm db:migrate              # crée local.db
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+En local, `TURSO_DATABASE_URL=file:local.db` suffit : pas besoin de compte Turso.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Base de données
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Commande | Rôle |
+| --- | --- |
+| `pnpm db:generate` | génère une migration SQL après une modif de `src/db/schema.ts` |
+| `pnpm db:migrate` | applique les migrations sur la base de `TURSO_DATABASE_URL` |
+| `pnpm db:studio` | ouvre Drizzle Studio |
 
-## Learn More
+`pnpm build` applique aussi les migrations avant `next build` : chaque déploiement Vercel met donc sa base à jour tout seul.
 
-To learn more about Next.js, take a look at the following resources:
+## Déploiement (Vercel + Turso)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Crée les bases Turso** : une pour la production, une pour les previews (branche `dev`), pour ne jamais tester sur les vraies données.
+   ```bash
+   turso db create myphyz
+   turso db create myphyz-preview
+   turso db show myphyz --url        # → TURSO_DATABASE_URL
+   turso db tokens create myphyz     # → TURSO_AUTH_TOKEN
+   ```
+2. **Importe le repo dans Vercel** (preset Next.js, rien à changer dans les commandes).
+3. **Variables d'environnement** (Settings → Environment Variables) :
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   | Variable | Production | Preview |
+   | --- | --- | --- |
+   | `TURSO_DATABASE_URL` | URL de `myphyz` | URL de `myphyz-preview` |
+   | `TURSO_AUTH_TOKEN` | token de `myphyz` | token de `myphyz-preview` |
+   | `BETTER_AUTH_SECRET` | `openssl rand -base64 32` | un autre secret |
+   | `BETTER_AUTH_URL` | `https://ton-domaine` | *(laisser vide)* |
+   | `SIGNUP_CODE` | ton code d'invitation | idem ou vide |
 
-## Deploy on Vercel
+   En preview, laisse `BETTER_AUTH_URL` vide : les URL de preview sont autorisées automatiquement via les variables système Vercel (`VERCEL_URL`, `VERCEL_BRANCH_URL`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Workflow** : on développe sur `dev` → Vercel crée une preview → on teste → on merge dans `main` → production.
