@@ -1,20 +1,22 @@
-name: Deploy production
+name: Deploy
 
-# Déploie sur Vercel (production) uniquement quand main bouge.
-# Les déploiements Git automatiques de Vercel sont coupés dans vercel.json,
-# c'est donc le seul chemin vers la prod.
+# dev  → déploiement Preview sur Vercel (pour tester avant de merger)
+# main → déploiement Production
+# Les déploiements Git automatiques de Vercel sont coupés dans vercel.json :
+# ce workflow est le seul chemin vers Vercel.
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 concurrency:
-  group: deploy-production
-  cancel-in-progress: false
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}
 
 env:
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  IS_PROD: ${{ github.ref_name == 'main' }}
 
 jobs:
   checks:
@@ -32,11 +34,12 @@ jobs:
       - run: pnpm typecheck
 
   deploy:
-    name: Vercel production
+    name: Vercel ${{ github.ref_name == 'main' && 'production' || 'preview' }}
     needs: checks
+    if: github.ref_name == 'main' || github.ref_name == 'dev'
     runs-on: ubuntu-latest
     environment:
-      name: production
+      name: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
       url: ${{ steps.deploy.outputs.url }}
     steps:
       - uses: actions/checkout@v4
@@ -46,16 +49,18 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - name: Récupère la config et les variables de prod Vercel
-        run: npx vercel@latest pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Récupère la config et les variables Vercel
+        run: |
+          target=$([ "$IS_PROD" = "true" ] && echo production || echo preview)
+          npx vercel@latest pull --yes --environment=$target --token=${{ secrets.VERCEL_TOKEN }}
 
-      # `pnpm build` applique aussi les migrations Turso de prod avant `next build`
+      # `pnpm build` applique aussi les migrations sur la base Turso de l'environnement
       - name: Build
-        run: npx vercel@latest build --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: npx vercel@latest build $([ "$IS_PROD" = "true" ] && echo --prod) --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy
         id: deploy
         run: |
-          url=$(npx vercel@latest deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})
+          url=$(npx vercel@latest deploy --prebuilt $([ "$IS_PROD" = "true" ] && echo --prod) --token=${{ secrets.VERCEL_TOKEN }})
           echo "url=$url" >> "$GITHUB_OUTPUT"
-          echo "Déployé : $url" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Déployé ($GITHUB_REF_NAME) : $url" >> "$GITHUB_STEP_SUMMARY"
