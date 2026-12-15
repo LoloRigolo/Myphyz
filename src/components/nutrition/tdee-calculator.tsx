@@ -35,7 +35,7 @@ export function TdeeCalculator({ initial, currentYear, saved }: { initial: Profi
     : null;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_380px] lg:items-start">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
       <div className="space-y-5">
         <Card className="space-y-4 p-5">
           <h2 className="font-display text-2xl font-bold uppercase leading-none">Toi</h2>

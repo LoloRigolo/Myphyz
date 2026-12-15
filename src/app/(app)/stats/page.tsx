@@ -86,7 +86,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
             <Stat label="Volume" value={vol.value} unit={vol.unit} sub="charge × reps" />
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <ChartCard title={`Séances par ${unit}`}>
               <ColumnChart
                 ariaLabel={`Nombre de séances par ${unit}`}
@@ -107,7 +107,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
             {byMonth ? "Mois" : "Semaine"} en cours
           </p>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <ChartCard title="Séries par muscle">
               <BarList rows={overview.muscleRows} />
             </ChartCard>
