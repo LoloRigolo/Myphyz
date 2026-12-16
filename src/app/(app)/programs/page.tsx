@@ -1,9 +1,8 @@
 import { desc, eq, isNotNull, and, max } from "drizzle-orm";
 import { FileDown, ListChecks, Plus } from "lucide-react";
-import { CopyButton } from "@/components/copy-button";
 import Link from "next/link";
 import { StartButton } from "@/components/start-button";
-import { Card, EmptyState, LinkButton, PageHeader } from "@/components/ui";
+import { Card, CopyButton, EmptyState, LinkButton, PageHeader } from "@/components/ui";
 import { db } from "@/db";
 import { program, workout } from "@/db/schema";
 import { relativeDay } from "@/lib/dates";

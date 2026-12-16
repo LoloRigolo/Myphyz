@@ -3,9 +3,7 @@
 import { Loader2, ScanBarcode, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { NumInput } from "@/components/num-input";
-import { Segmented } from "@/components/segmented";
-import { Button, Card, Field, Input } from "@/components/ui";
+import { Button, Card, Field, Input, NumInput, Segmented } from "@/components/ui";
 import { createFood, deleteFood, lookupBarcode, updateFood } from "@/lib/actions/nutrition";
 import { fmt } from "@/lib/nutrition";
 import type { FoodInput } from "@/lib/validation";

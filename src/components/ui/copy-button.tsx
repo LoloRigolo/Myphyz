@@ -2,7 +2,7 @@
 
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui";
+import { Button } from "./button";
 
 /** Copie du texte dans le presse-papiers (avec repli pour les contextes non sécurisés). */
 export async function copyText(text: string) {

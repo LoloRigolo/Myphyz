@@ -3,9 +3,7 @@
 import { Info, Save } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { NumInput } from "@/components/num-input";
-import { Segmented } from "@/components/segmented";
-import { Button, Card, cn, Field } from "@/components/ui";
+import { Button, Card, cn, Field, NumInput, Segmented } from "@/components/ui";
 import { saveProfile } from "@/lib/actions/nutrition";
 import { ACTIVITY_LEVELS, computeTdee, fmt, GOALS } from "@/lib/nutrition";
 import type { ProfileInput } from "@/lib/validation";

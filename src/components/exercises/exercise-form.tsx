@@ -3,8 +3,7 @@
 import { Activity, Clock, Hash, Plus, Ruler, Weight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Segmented } from "@/components/segmented";
-import { Button, Card, cn, Field, Input, Label, Textarea } from "@/components/ui";
+import { Button, Card, cn, Field, Input, Label, Segmented, Textarea } from "@/components/ui";
 import { createExercise, deleteExercise, updateExercise } from "@/lib/actions/exercises";
 import {
   activeMetrics,

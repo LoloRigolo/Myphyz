@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/components/ui";
+import { cn } from "./cn";
 
 export function Segmented<T extends string>({
   value,
@@ -21,7 +21,7 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={ariaLabel}
-      className={cn("inline-flex rounded-xl border border-line bg-surface-2 p-0.5", className)}
+      className={cn("inline-flex rounded-control border border-line bg-surface-2 p-0.5", className)}
     >
       {options.map((o) => {
         const active = o.value === value;
@@ -33,7 +33,7 @@ export function Segmented<T extends string>({
             aria-checked={active}
             onClick={() => onChange(o.value)}
             className={cn(
-              "rounded-[10px] font-medium transition-colors",
+              "rounded-[calc(var(--radius-control)-2px)] font-medium transition-colors",
               size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-sm",
               active ? "bg-fg text-bg" : "text-muted hover:text-fg",
             )}

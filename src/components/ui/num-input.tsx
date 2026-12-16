@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/components/ui";
+import { cn } from "./cn";
 
 /**
  * Champ numérique adapté au mobile : accepte « 12,5 » et, pour les durées, « 1:30 ».
@@ -61,7 +61,7 @@ export function NumInput({
         if (e.key === "Enter") (e.currentTarget as HTMLInputElement).blur();
       }}
       className={cn(
-        "h-10 w-full min-w-0 rounded-lg border border-line bg-surface-2 px-2 text-center font-display text-lg font-semibold tabular placeholder:text-faint placeholder:font-normal focus:outline-none focus:border-accent/70 focus:ring-2 focus:ring-accent/20",
+        "h-10 w-full min-w-0 rounded-control-sm border border-line bg-surface-2 px-2 text-center font-display text-lg font-semibold tabular placeholder:text-faint placeholder:font-normal focus:outline-none focus:border-accent/70 focus:ring-2 focus:ring-accent/20",
         className,
       )}
     />

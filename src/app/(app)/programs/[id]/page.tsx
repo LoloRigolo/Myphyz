@@ -1,8 +1,7 @@
 import { and, asc, eq, or } from "drizzle-orm";
 import { notFound } from "next/navigation";
-import { CopyButton } from "@/components/copy-button";
 import { ProgramBuilder } from "@/components/programs/program-builder";
-import { PageHeader } from "@/components/ui";
+import { CopyButton, PageHeader } from "@/components/ui";
 import { db } from "@/db";
 import { exercise, program } from "@/db/schema";
 import { programsToJson } from "@/lib/program-json";

@@ -3,10 +3,7 @@
 import { ArrowLeft, Globe, Loader2, Plus, ScanBarcode, Search, UtensilsCrossed } from "lucide-react";
 import Link from "next/link";
 import { type ReactNode, useMemo, useState, useTransition } from "react";
-import { NumInput } from "@/components/num-input";
-import { Segmented } from "@/components/segmented";
-import { Sheet } from "@/components/sheet";
-import { Badge, Button, cn } from "@/components/ui";
+import { Badge, Button, cn, NumInput, Segmented, Sheet } from "@/components/ui";
 import { lookupBarcode, saveOffFood, searchOpenFoodFacts } from "@/lib/actions/nutrition";
 import { fmt, type FoodDraft, type FoodItem, macrosFor, normalizeText } from "@/lib/nutrition";
 import { BarcodeScanner } from "./barcode-scanner";
