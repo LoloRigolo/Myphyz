@@ -1,0 +1,75 @@
+name: App iOS
+
+# Construit l'app iPhone (Capacitor) et publie le .ipa à installer avec Sideloadly / AltStore.
+#   dev  → « Myphyz β » qui charge la preprod  (release GitHub ios-preprod)
+#   main → « Myphyz »   qui charge la prod     (release GitHub ios-prod)
+# L'app charge le site en ligne : un déploiement web la met à jour sans la réinstaller.
+# On ne la reconstruit donc que quand la coque native (mobile/) change.
+on:
+  push:
+    branches: [dev, main]
+    paths: ["mobile/**", ".github/workflows/ios.yml"]
+  pull_request:
+    branches: [dev, main]
+    paths: ["mobile/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+    inputs:
+      env:
+        description: Environnement
+        type: choice
+        options: [preprod, prod]
+        default: preprod
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build iOS (${{ github.event.inputs.env || (github.ref == 'refs/heads/main' && 'prod') || 'preprod' }})
+    runs-on: macos-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # publier la release
+    env:
+      MYPHYZ_ENV: ${{ github.event.inputs.env || (github.ref == 'refs/heads/main' && 'prod') || 'preprod' }}
+      BUILD_NUMBER: ${{ github.run_number }}
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - run: xcodebuild -version
+
+      - name: Build
+        run: ./scripts/build-ios.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Myphyz-${{ env.MYPHYZ_ENV }}-${{ github.run_number }}
+          path: mobile/dist/*.ipa
+          retention-days: 30
+
+      # lien de téléchargement fixe, remplacé à chaque build
+      - name: Publie la release ios-${{ env.MYPHYZ_ENV }}
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ios-${{ env.MYPHYZ_ENV }}
+        run: |
+          gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
+          title="App iOS $MYPHYZ_ENV · build $BUILD_NUMBER"
+          notes="Build $BUILD_NUMBER depuis \`${GITHUB_SHA::7}\` (${GITHUB_REF_NAME}).
+
+          Installe le .ipa sur ton iPhone avec Sideloadly ou AltStore : voir mobile/README.md."
+          flags=(--target "$GITHUB_SHA" --title "$title" --notes "$notes")
+          [ "$MYPHYZ_ENV" = prod ] || flags+=(--prerelease)
+          gh release create "$TAG" dist/*.ipa "${flags[@]}"
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/Myphyz-$MYPHYZ_ENV.ipa"
+          echo "📱 [Myphyz-$MYPHYZ_ENV.ipa]($url)" >> "$GITHUB_STEP_SUMMARY"
