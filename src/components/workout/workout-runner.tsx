@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, Check, Plus, StickyNote, Trash2 } from "lucide-reac
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ExercisePicker, type PickerExercise } from "@/components/exercise-picker";
-import { Button, Card, cn, Input, NumInput } from "@/components/ui";
+import { Alert, Button, Card, cn, IconButton, Input, NumInput, ProgressBar } from "@/components/ui";
 import { FinishSheet } from "@/components/workout/finish-sheet";
 import { type Rest, RestTimer } from "@/components/workout/rest-timer";
 import {
@@ -278,12 +278,9 @@ export function WorkoutRunner({
       />
 
       {error && (
-        <button
-          onClick={() => setError(null)}
-          className="mb-4 w-full rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-left text-sm text-danger"
-        >
+        <Alert className="mb-4" onDismiss={() => setError(null)}>
           {error} — toucher pour fermer
-        </button>
+        </Alert>
       )}
 
       <div className="space-y-4">
@@ -380,13 +377,13 @@ function WorkoutHeader({
   const m = Math.floor((elapsed % 3600) / 60);
   const s = elapsed % 60;
   const clock = h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
-  const pct = totalCount ? (doneCount / totalCount) * 100 : 0;
+  const pct = totalCount ? doneCount / totalCount : 0;
 
   return (
     <div className="sticky top-14 z-20 -mx-4 mb-5 border-b border-line/70 bg-bg/90 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
+          <p className="text-kicker text-accent">
             {active ? (
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> En cours
@@ -410,9 +407,7 @@ function WorkoutHeader({
           </Button>
         )}
       </div>
-      <div className="mt-3 h-1 overflow-hidden rounded-full bg-surface-3">
-        <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${pct}%` }} />
-      </div>
+      <ProgressBar value={pct} className="mt-3 h-1" />
     </div>
   );
 }
@@ -461,18 +456,18 @@ function ExerciseBlock({
           </p>
         </div>
         <div className="flex shrink-0">
-          <MiniBtn label="Notes" active={showNotes} onClick={() => setShowNotes((v) => !v)}>
+          <IconButton label="Notes" size="sm" tone="faint" active={showNotes} onClick={() => setShowNotes((v) => !v)}>
             <StickyNote className="h-4 w-4" />
-          </MiniBtn>
-          <MiniBtn label="Monter" disabled={first} onClick={() => onMove(-1)}>
+          </IconButton>
+          <IconButton label="Monter" size="sm" tone="faint" disabled={first} onClick={() => onMove(-1)}>
             <ArrowUp className="h-4 w-4" />
-          </MiniBtn>
-          <MiniBtn label="Descendre" disabled={last} onClick={() => onMove(1)}>
+          </IconButton>
+          <IconButton label="Descendre" size="sm" tone="faint" disabled={last} onClick={() => onMove(1)}>
             <ArrowDown className="h-4 w-4" />
-          </MiniBtn>
-          <MiniBtn label="Retirer l'exo" onClick={onRemove}>
+          </IconButton>
+          <IconButton label="Retirer l'exo" size="sm" tone="faint" onClick={onRemove}>
             <Trash2 className="h-4 w-4" />
-          </MiniBtn>
+          </IconButton>
         </div>
       </div>
 
@@ -491,7 +486,7 @@ function ExerciseBlock({
 
       <div className="mt-3 px-2 sm:px-3">
         <div
-          className="grid items-center gap-1.5 px-1 pb-1 text-[10px] font-medium uppercase tracking-wider text-faint"
+          className="grid items-center gap-1.5 px-1 pb-1 text-micro font-medium text-faint"
           style={{ gridTemplateColumns: cols }}
         >
           <span className="text-center">#</span>
@@ -508,7 +503,7 @@ function ExerciseBlock({
           <div
             key={set.id}
             className={cn(
-              "grid items-center gap-1.5 rounded-xl px-1 py-1 transition-colors",
+              "grid items-center gap-1.5 rounded-control px-1 py-1 transition-colors",
               set.done && "bg-accent/[0.07]",
             )}
             style={{ gridTemplateColumns: cols }}
@@ -517,7 +512,7 @@ function ExerciseBlock({
               type="button"
               title="Supprimer la série"
               onClick={() => onRemoveSet(set, i)}
-              className="grid h-7 w-7 place-items-center rounded-lg bg-surface-2 font-display text-sm font-bold text-muted hover:bg-danger/20 hover:text-danger"
+              className="grid h-7 w-7 place-items-center rounded-control-sm bg-surface-2 font-display text-sm font-bold text-muted hover:bg-danger/20 hover:text-danger"
             >
               {i + 1}
             </button>
@@ -540,7 +535,7 @@ function ExerciseBlock({
               aria-pressed={set.done}
               onClick={() => onToggle(set, i)}
               className={cn(
-                "grid h-10 w-full place-items-center rounded-lg border transition-all active:scale-90",
+                "grid h-10 w-full place-items-center rounded-control-sm border transition-all active:scale-90",
                 set.done
                   ? "border-accent bg-accent text-accent-ink"
                   : "border-line bg-surface-2 text-faint hover:text-fg",
@@ -570,34 +565,4 @@ function formatPlaceholder(m: ExerciseMetrics, k: MetricKey, base: number | null
     return `${Math.floor(d / 60)}:${String(Math.round(d % 60)).padStart(2, "0")}`;
   }
   return String(d).replace(".", ",");
-}
-
-function MiniBtn({
-  label,
-  onClick,
-  disabled,
-  active,
-  children,
-}: {
-  label: string;
-  onClick: () => void;
-  disabled?: boolean;
-  active?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      onClick={onClick}
-      disabled={disabled}
-      className={cn(
-        "grid h-8 w-8 place-items-center rounded-lg transition-colors disabled:opacity-25",
-        active ? "text-accent" : "text-faint hover:bg-surface-2 hover:text-fg",
-      )}
-    >
-      {children}
-    </button>
-  );
 }

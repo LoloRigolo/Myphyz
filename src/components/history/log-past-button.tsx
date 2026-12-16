@@ -1,9 +1,9 @@
 "use client";
 
-import { CalendarPlus, X } from "lucide-react";
+import { CalendarPlus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Button, Field, Input, Select } from "@/components/ui";
+import { Button, CloseButton, Field, Input, Modal, Select } from "@/components/ui";
 import { startWorkout } from "@/lib/actions/workouts";
 
 /** Ajouter après coup une séance oubliée. */
@@ -26,23 +26,17 @@ export function LogPastButton({ programs }: { programs: { id: string; name: stri
     });
   }
 
-  if (!open) {
-    return (
-      <Button variant="secondary" onClick={() => setOpen(true)}>
-        <CalendarPlus className="h-4 w-4" /> <span className="hidden sm:inline">Séance passée</span>
-      </Button>
-    );
-  }
+  const close = () => setOpen(false);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center" role="dialog" aria-modal>
-      <button aria-label="Fermer" className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setOpen(false)} />
-      <div className="relative w-full space-y-4 rounded-t-3xl border border-line bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:max-w-sm sm:rounded-3xl">
+    <>
+      <Button variant="secondary" onClick={() => setOpen(true)} aria-label="Ajouter une séance passée">
+        <CalendarPlus className="h-4 w-4" /> <span className="hidden sm:inline">Séance passée</span>
+      </Button>
+      <Modal open={open} onClose={close} width="sm" className="space-y-4 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <div className="flex items-start justify-between">
           <h2 className="font-display text-3xl font-bold uppercase leading-none">Séance oubliée</h2>
-          <button onClick={() => setOpen(false)} aria-label="Fermer" className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-surface-2">
-            <X className="h-5 w-5" />
-          </button>
+          <CloseButton onClick={close} />
         </div>
         <Field label="Quand ?" htmlFor="pastwhen">
           <Input id="pastwhen" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />
@@ -61,7 +55,7 @@ export function LogPastButton({ programs }: { programs: { id: string; name: stri
         <Button size="lg" className="w-full" onClick={submit} disabled={pending}>
           {pending ? "…" : "Créer et remplir"}
         </Button>
-      </div>
-    </div>
+      </Modal>
+    </>
   );
 }

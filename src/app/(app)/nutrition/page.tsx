@@ -4,7 +4,7 @@ import { ColumnChart } from "@/components/charts/charts";
 import { DayLog } from "@/components/nutrition/day-log";
 import { MacroMeter, MACROS } from "@/components/nutrition/macro-ui";
 import { WeightCard } from "@/components/nutrition/weight-card";
-import { Card, cn, LinkButton } from "@/components/ui";
+import { Card, cn, LinkButton, ProgressBar } from "@/components/ui";
 import { dayKey, dayToDate, isDayKey, shiftDay } from "@/lib/dates";
 import { fmt } from "@/lib/nutrition";
 import { dayLog, foodLibrary, getProfile, kcalByDay, mealList } from "@/lib/nutrition-queries";
@@ -100,7 +100,7 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
           <>
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-wider text-muted">{remaining! >= 0 ? "Restant" : "Au-dessus"}</p>
+                <p className="text-label text-muted">{remaining! >= 0 ? "Restant" : "Au-dessus"}</p>
                 <p className={cn("font-display text-6xl font-extrabold leading-none tabular", remaining! < 0 && "text-warn")}>
                   {fmt(Math.abs(remaining!))}
                   <span className="ml-1 text-xl font-semibold text-muted">kcal</span>
@@ -111,16 +111,14 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
                 <span className="block text-xs text-faint">mangé / objectif</span>
               </p>
             </div>
-            <div
-              className="mt-4 h-3 overflow-hidden rounded-full bg-surface-3"
-              role="meter"
-              aria-label="Calories"
-              aria-valuemin={0}
-              aria-valuemax={profile.targetKcal}
-              aria-valuenow={Math.round(t.kcal)}
-            >
-              <div className={cn("h-full rounded-full transition-[width] duration-500", remaining! < 0 ? "bg-warn" : "bg-accent")} style={{ width: `${kcalPct * 100}%` }} />
-            </div>
+            <ProgressBar
+              className="mt-4 h-3"
+              value={kcalPct}
+              tone={remaining! < 0 ? "warn" : "accent"}
+              label="Calories"
+              max={profile.targetKcal}
+              now={Math.round(t.kcal)}
+            />
             <div className="mt-5 grid gap-4 sm:grid-cols-3">
               {MACROS.map((m) => (
                 <MacroMeter
@@ -155,7 +153,7 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
 
       <Card className="p-4">
         <div className="mb-3 flex items-baseline justify-between gap-2">
-          <h2 className="font-display text-2xl font-bold uppercase leading-none">7 derniers jours</h2>
+          <h2 className="text-title leading-none">7 derniers jours</h2>
           {avg > 0 && (
             <p className="text-sm text-muted tabular">
               moy. <span className="font-semibold text-fg">{fmt(avg)}</span> kcal

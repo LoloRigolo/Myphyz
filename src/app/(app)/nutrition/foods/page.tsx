@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FoodThumb } from "@/components/nutrition/food-picker";
 import { FoodSearch } from "@/components/nutrition/food-search";
 import { MacroLine } from "@/components/nutrition/macro-ui";
-import { Card, EmptyState, LinkButton } from "@/components/ui";
+import { Card, EmptyState, LinkButton, rowClass } from "@/components/ui";
 import { fmt, normalizeText } from "@/lib/nutrition";
 import { foodLibrary } from "@/lib/nutrition-queries";
 import { requireUser } from "@/lib/session";
@@ -42,7 +42,7 @@ export default async function FoodsPage({ searchParams }: PageProps<"/nutrition/
           </p>
           <Card className="divide-y divide-line overflow-hidden">
             {foods.map((f) => (
-              <Link key={f.id} href={`/nutrition/foods/${f.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-2">
+              <Link key={f.id} href={`/nutrition/foods/${f.id}`} className={rowClass}>
                 <FoodThumb food={f} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{f.name}</p>

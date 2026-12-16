@@ -39,13 +39,13 @@ export default async function FriendPage({ params }: PageProps<"/friends/[userId
       <div className="flex items-center gap-4">
         <Avatar name={friend.name} size="lg" />
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">Pote</p>
+          <p className="text-kicker text-accent">Pote</p>
           <h1 className="font-display text-5xl font-extrabold uppercase leading-none">{friend.name}</h1>
         </div>
       </div>
 
       <section>
-        <h2 className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-muted">3 derniers mois</h2>
+        <h2 className="mb-3 text-kicker text-muted">3 derniers mois</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Stat label="Séances" value={overview.totals.sessions} />
           <Stat label="Temps total" value={formatMinutes(overview.totals.minutes)} />
@@ -56,7 +56,7 @@ export default async function FriendPage({ params }: PageProps<"/friends/[userId
 
       {overview.bests.length > 0 && (
         <section>
-          <h2 className="mb-3 font-display text-2xl font-bold uppercase">Ses meilleures perfs</h2>
+          <h2 className="mb-3 text-title">Ses meilleures perfs</h2>
           <div className="grid gap-2 sm:grid-cols-2">
             {overview.bests.slice(0, 6).map((b) => {
               const p = primaryOf(b.metrics);
@@ -75,7 +75,7 @@ export default async function FriendPage({ params }: PageProps<"/friends/[userId
       )}
 
       <section>
-        <h2 className="mb-3 font-display text-2xl font-bold uppercase">Ses programmes</h2>
+        <h2 className="mb-3 text-title">Ses programmes</h2>
         {programs.length === 0 ? (
           <p className="text-sm text-muted">Aucun programme.</p>
         ) : (
@@ -83,7 +83,7 @@ export default async function FriendPage({ params }: PageProps<"/friends/[userId
             {programs.map((p) => (
               <Card key={p.id} className="p-4">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-2xl font-bold uppercase leading-none">{p.name}</h3>
+                  <h3 className="text-title leading-none">{p.name}</h3>
                   <CopyProgramButton programId={p.id} />
                 </div>
                 {p.description && <p className="mt-1 text-sm text-muted">{p.description}</p>}
@@ -107,7 +107,7 @@ export default async function FriendPage({ params }: PageProps<"/friends/[userId
       </section>
 
       <section>
-        <h2 className="mb-3 font-display text-2xl font-bold uppercase">Dernières séances</h2>
+        <h2 className="mb-3 text-title">Dernières séances</h2>
         {recent.length === 0 ? (
           <p className="text-sm text-muted">Pas encore de séance.</p>
         ) : (

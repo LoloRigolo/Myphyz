@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Button, Card, Field, Input } from "@/components/ui";
+import { Alert, Button, Card, Field, Input } from "@/components/ui";
 import { signIn, signUp } from "@/lib/auth-client";
 
 export function AuthForm({ mode, inviteRequired = false }: { mode: "login" | "signup"; inviteRequired?: boolean }) {
@@ -73,9 +73,7 @@ export function AuthForm({ mode, inviteRequired = false }: { mode: "login" | "si
         )}
 
         {error && (
-          <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
-            {error}
-          </p>
+          <Alert>{error}</Alert>
         )}
 
         <Button type="submit" size="lg" className="w-full" disabled={pending}>

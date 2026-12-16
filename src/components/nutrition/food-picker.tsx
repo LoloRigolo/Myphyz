@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowLeft, Globe, Loader2, Plus, ScanBarcode, Search, UtensilsCrossed } from "lucide-react";
+import { ArrowLeft, Globe, Loader2, Plus, ScanBarcode, UtensilsCrossed } from "lucide-react";
 import Link from "next/link";
 import { type ReactNode, useMemo, useState, useTransition } from "react";
-import { Badge, Button, cn, NumInput, Segmented, Sheet } from "@/components/ui";
+import { Alert, Badge, Button, Chip, cn, IconButton, IconTile, NumInput, rowClass, SearchInput, Segmented, Sheet } from "@/components/ui";
 import { lookupBarcode, saveOffFood, searchOpenFoodFacts } from "@/lib/actions/nutrition";
 import { fmt, type FoodDraft, type FoodItem, macrosFor, normalizeText } from "@/lib/nutrition";
 import { BarcodeScanner } from "./barcode-scanner";
@@ -140,14 +140,12 @@ export function FoodPicker({
                     if (tab === "off") searchOff();
                   }}
                 >
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
-                  <input
+                  <SearchInput
                     value={q}
                     onChange={(e) => setQ(e.target.value)}
                     placeholder={tab === "off" ? "Produit, marque… puis Entrée" : "Chercher un aliment…"}
                     enterKeyHint="search"
                     aria-label="Rechercher"
-                    className="h-11 w-full rounded-xl border border-line bg-surface-2 pl-9 pr-3 focus:outline-none focus:border-accent/70"
                   />
                 </form>
                 <Button variant="primary" size="icon" onClick={() => setScanning(true)} aria-label="Scanner un code-barres" title="Scanner un code-barres">
@@ -158,7 +156,7 @@ export function FoodPicker({
             </div>
 
             {(error || notFound) && (
-              <div className="mx-4 mt-3 rounded-xl border border-warn/30 bg-warn/10 px-3 py-2 text-sm text-warn" role="alert">
+              <Alert tone="warn" className="mx-4 mt-3">
                 {error ?? (
                   <>
                     Code {notFound} inconnu d&apos;Open Food Facts.{" "}
@@ -167,7 +165,7 @@ export function FoodPicker({
                     </Link>
                   </>
                 )}
-              </div>
+              </Alert>
             )}
 
             {pending && !offResults && tab !== "off" && (
@@ -180,7 +178,7 @@ export function FoodPicker({
               <ul className="divide-y divide-line">
                 {filtered.map((f) => (
                   <li key={f.id}>
-                    <button type="button" onClick={() => setPicked(f)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-surface-2">
+                    <button type="button" onClick={() => setPicked(f)} className={cn(rowClass, "w-full text-left")}>
                       <FoodThumb food={f} />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{f.name}</span>
@@ -204,7 +202,7 @@ export function FoodPicker({
                   </li>
                 )}
                 <li className="p-3">
-                  <Link href="/nutrition/foods/new" className="flex items-center justify-center gap-2 rounded-xl py-2 text-sm text-muted hover:text-fg">
+                  <Link href="/nutrition/foods/new" className="flex items-center justify-center gap-2 rounded-control py-2 text-sm text-muted hover:text-fg">
                     <Plus className="h-4 w-4" /> Créer un aliment à la main
                   </Link>
                 </li>
@@ -224,11 +222,11 @@ export function FoodPicker({
                           close();
                         })
                       }
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-surface-2 disabled:opacity-50"
+                      className={cn(rowClass, "w-full text-left disabled:opacity-50")}
                     >
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent">
+                      <IconTile>
                         <UtensilsCrossed className="h-4 w-4" />
-                      </span>
+                      </IconTile>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{m.name}</span>
                         <span className="block text-xs text-faint">
@@ -268,7 +266,7 @@ export function FoodPicker({
                         type="button"
                         disabled={busyId !== null}
                         onClick={() => pickDraft(d)}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-surface-2 disabled:opacity-60"
+                        className={cn(rowClass, "w-full text-left disabled:opacity-60")}
                       >
                         <FoodThumb food={d} />
                         <span className="min-w-0 flex-1">
@@ -301,9 +299,9 @@ export function FoodThumb({ food, className }: { food: { imageUrl: string | null
   return food.imageUrl ? (
     // vignettes OFF : domaine externe, pas besoin de next/image ici
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={food.imageUrl} alt="" loading="lazy" className={cn("h-10 w-10 shrink-0 rounded-xl bg-white object-contain", className)} />
+    <img src={food.imageUrl} alt="" loading="lazy" className={cn("h-10 w-10 shrink-0 rounded-control bg-white object-contain", className)} />
   ) : (
-    <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface-2 font-display text-lg font-bold uppercase text-muted", className)} aria-hidden>
+    <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-control bg-surface-2 font-display text-lg font-bold uppercase text-muted", className)} aria-hidden>
       {food.name.charAt(0)}
     </span>
   );
@@ -355,9 +353,9 @@ export function QuantityStep({
     >
       <div className="flex items-center gap-3">
         {onBack && (
-          <button type="button" onClick={onBack} aria-label="Retour" className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg">
+          <IconButton label="Retour" onClick={onBack}>
             <ArrowLeft className="h-5 w-5" />
-          </button>
+          </IconButton>
         )}
         <FoodThumb food={food} />
         <div className="min-w-0 flex-1 text-sm">
@@ -386,21 +384,16 @@ export function QuantityStep({
             value={value}
             onChange={setValue}
             ariaLabel="Quantité"
-            className="h-14! flex-1 rounded-xl! px-4! text-3xl! font-bold!"
+            className="h-14! flex-1 rounded-control! px-4! text-3xl! font-bold!"
           />
           <span className="w-20 text-muted">{inPortions ? "portion(s)" : food.unit}</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {chips.map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => setValue(c)}
-              className={cn("rounded-full border px-3 py-1 text-sm tabular transition-colors", value === c ? "border-accent/60 bg-accent/10 text-accent" : "border-line text-muted hover:text-fg")}
-            >
+            <Chip key={c} active={value === c} onClick={() => setValue(c)} className="tabular">
               {fmt(c, 1)}
               {inPortions ? "" : ` ${food.unit}`}
-            </button>
+            </Chip>
           ))}
         </div>
       </div>

@@ -36,7 +36,7 @@ export function TdeeCalculator({ initial, currentYear, saved }: { initial: Profi
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
       <div className="space-y-5">
         <Card className="space-y-4 p-5">
-          <h2 className="font-display text-2xl font-bold uppercase leading-none">Toi</h2>
+          <h2 className="text-title leading-none">Toi</h2>
           <Segmented
             value={d.sex}
             onChange={(v) => set("sex", v)}
@@ -63,7 +63,7 @@ export function TdeeCalculator({ initial, currentYear, saved }: { initial: Profi
         </Card>
 
         <Card className="space-y-3 p-5">
-          <h2 className="font-display text-2xl font-bold uppercase leading-none">Activité</h2>
+          <h2 className="text-title leading-none">Activité</h2>
           <div role="radiogroup" aria-label="Niveau d'activité" className="grid gap-2 sm:grid-cols-2">
             {ACTIVITY_LEVELS.map((a) => (
               <button
@@ -88,7 +88,7 @@ export function TdeeCalculator({ initial, currentYear, saved }: { initial: Profi
         </Card>
 
         <Card className="space-y-3 p-5">
-          <h2 className="font-display text-2xl font-bold uppercase leading-none">Objectif</h2>
+          <h2 className="text-title leading-none">Objectif</h2>
           <div role="radiogroup" aria-label="Objectif" className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {GOALS.map((g) => (
               <button
@@ -110,7 +110,7 @@ export function TdeeCalculator({ initial, currentYear, saved }: { initial: Profi
         </Card>
 
         <Card className="space-y-5 p-5">
-          <h2 className="font-display text-2xl font-bold uppercase leading-none">Répartition</h2>
+          <h2 className="text-title leading-none">Répartition</h2>
           <Slider
             label="Protéines"
             value={d.proteinPerKg}
@@ -138,7 +138,7 @@ export function TdeeCalculator({ initial, currentYear, saved }: { initial: Profi
         {r ? (
           <>
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wider text-muted">Objectif du jour</p>
+              <p className="text-label text-muted">Objectif du jour</p>
               <p className="font-display text-6xl font-extrabold leading-none text-accent tabular">
                 {fmt(r.targetKcal)}
                 <span className="ml-1 text-xl font-semibold text-muted">kcal</span>

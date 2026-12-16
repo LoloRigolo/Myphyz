@@ -3,7 +3,7 @@
 import { BookmarkPlus, Plus, ScanBarcode, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Button, Card, Input, Segmented, Sheet } from "@/components/ui";
+import { Alert, Button, Card, IconButton, Input, Segmented, Sheet } from "@/components/ui";
 import {
   addLogEntries,
   addMealToLog,
@@ -57,11 +57,7 @@ export function DayLog({
 
   return (
     <div className="space-y-4">
-      {error && (
-        <p role="alert" className="rounded-xl border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
-          {error}
-        </p>
-      )}
+      {error && <Alert>{error}</Alert>}
 
       {SLOTS.map((slot) => {
         const list = entries.filter((e) => e.slot === slot);
@@ -69,22 +65,21 @@ export function DayLog({
         return (
           <Card key={slot} className="overflow-hidden">
             <div className="flex items-center gap-2 px-4 pt-3 pb-2">
-              <h2 className="font-display text-2xl font-bold uppercase leading-none">{SLOT_LABEL[slot]}</h2>
+              <h2 className="text-title leading-none">{SLOT_LABEL[slot]}</h2>
               {list.length > 0 && <span className="text-sm text-muted tabular">{fmt(total.kcal)} kcal</span>}
               <div className="ml-auto flex items-center gap-1">
                 {list.length > 0 && (
-                  <button
-                    type="button"
+                  <IconButton
+                    label={`Enregistrer ${SLOT_LABEL[slot]} comme repas type`}
+                    title="Enregistrer comme repas type"
+                    tone="faint"
                     onClick={() => {
                       setMealName(`${SLOT_LABEL[slot]} type`);
                       setSaveAs(slot);
                     }}
-                    title="Enregistrer comme repas type"
-                    aria-label={`Enregistrer ${SLOT_LABEL[slot]} comme repas type`}
-                    className="grid h-9 w-9 place-items-center rounded-lg text-faint hover:bg-surface-2 hover:text-fg"
                   >
                     <BookmarkPlus className="h-4 w-4" />
-                  </button>
+                  </IconButton>
                 )}
                 <Button size="sm" variant="secondary" onClick={() => openPicker(slot)} aria-label={`Ajouter au ${SLOT_LABEL[slot]}`}>
                   <Plus className="h-4 w-4" /> Ajouter
@@ -127,7 +122,7 @@ export function DayLog({
       <button
         type="button"
         onClick={() => openPicker()}
-        className="fixed bottom-24 right-4 z-20 flex h-14 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-accent-ink shadow-[0_8px_30px_-6px_rgb(198_244_50/0.6)] md:bottom-6 md:right-6"
+        className="fixed bottom-24 right-4 z-20 flex h-14 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-accent-ink shadow-fab md:bottom-6 md:right-6"
       >
         <ScanBarcode className="h-5 w-5" /> Ajouter
       </button>

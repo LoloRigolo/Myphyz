@@ -3,7 +3,7 @@
 import { FileUp, Sparkles, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
-import { Badge, Button, Card, CopyButton, Textarea } from "@/components/ui";
+import { Alert, Badge, Button, Card, CopyButton, IconTile, Textarea } from "@/components/ui";
 import { importPrograms, type ImportPreview, previewImport } from "@/lib/actions/import";
 
 export function ImportPanel({ prompt }: { prompt: string }) {
@@ -41,11 +41,11 @@ export function ImportPanel({ prompt }: { prompt: string }) {
       <Card className="relative overflow-hidden p-5">
         <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
         <div className="flex items-start gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+          <IconTile tone="soft">
             <Sparkles className="h-5 w-5" />
-          </span>
+          </IconTile>
           <div>
-            <h2 className="font-display text-2xl font-bold uppercase leading-tight">Fais-le écrire par une IA</h2>
+            <h2 className="text-title leading-tight">Fais-le écrire par une IA</h2>
             <ol className="mt-2 space-y-1 text-sm text-muted">
               <li>
                 <span className="text-fg">1.</span> Copie le prompt (il contient le format JSON exact).
@@ -64,7 +64,7 @@ export function ImportPanel({ prompt }: { prompt: string }) {
 
       <Card className="p-5">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="font-display text-2xl font-bold uppercase">Coller le JSON</h2>
+          <h2 className="text-title">Coller le JSON</h2>
           <input
             ref={fileRef}
             type="file"
@@ -94,9 +94,7 @@ export function ImportPanel({ prompt }: { prompt: string }) {
           spellCheck={false}
         />
         {error && (
-          <p role="alert" className="mt-3 rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
-            {error}
-          </p>
+          <Alert className="mt-3">{error}</Alert>
         )}
         {!preview && (
           <Button className="mt-3 w-full sm:w-auto" variant="secondary" disabled={pending || !text.trim()} onClick={() => analyze()}>
@@ -107,7 +105,7 @@ export function ImportPanel({ prompt }: { prompt: string }) {
 
       {preview && (
         <div className="space-y-3">
-          <h2 className="font-display text-2xl font-bold uppercase">
+          <h2 className="text-title">
             Aperçu <span className="text-faint">· {preview.programs.length} prog · {totalItems} exos</span>
           </h2>
           {preview.newExercises.length > 0 && (
@@ -118,7 +116,7 @@ export function ImportPanel({ prompt }: { prompt: string }) {
           )}
           {preview.programs.map((p, i) => (
             <Card key={i} className="p-4">
-              <h3 className="font-display text-2xl font-bold uppercase leading-none">{p.name}</h3>
+              <h3 className="text-title leading-none">{p.name}</h3>
               {p.description && <p className="mt-1 text-sm text-muted">{p.description}</p>}
               <ol className="mt-3 divide-y divide-line">
                 {p.items.map((it, j) => (

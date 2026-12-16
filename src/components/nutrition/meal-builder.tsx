@@ -3,7 +3,7 @@
 import { Plus, Trash2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Button, Card, Field, Input, Sheet, Textarea } from "@/components/ui";
+import { Alert, Button, Card, Field, IconButton, Input, Sheet, Textarea } from "@/components/ui";
 import { deleteMeal, saveMeal } from "@/lib/actions/nutrition";
 import { fmt, type FoodItem, formatQuantity, macrosFor, sumMacros } from "@/lib/nutrition";
 import { FoodPicker, FoodThumb, QuantityStep } from "./food-picker";
@@ -60,7 +60,7 @@ export function MealBuilder({
       </Card>
 
       <Card className="p-5">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-muted">Total</p>
+        <p className="text-label text-muted">Total</p>
         <p className="font-display text-5xl font-extrabold leading-none tabular">
           {fmt(totals.kcal)}
           <span className="ml-1 text-xl font-semibold text-muted">kcal</span>
@@ -85,14 +85,14 @@ export function MealBuilder({
                     <MacroLine m={m} className="text-[10px]" />
                   </span>
                 </button>
-                <button
-                  type="button"
-                  aria-label={`Retirer ${it.food.name}`}
+                <IconButton
+                  label={`Retirer ${it.food.name}`}
+                  tone="faint"
+                  destructive
                   onClick={() => setItems((xs) => xs.filter((x) => x.key !== it.key))}
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-faint hover:bg-surface-2 hover:text-danger"
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </li>
             );
           })}
@@ -105,11 +105,7 @@ export function MealBuilder({
         </div>
       </Card>
 
-      {error && (
-        <p role="alert" className="rounded-xl border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
-          {error}
-        </p>
-      )}
+      {error && <Alert>{error}</Alert>}
 
       <div className="sticky bottom-20 z-20 flex gap-2 rounded-2xl border border-line bg-surface/95 p-2 backdrop-blur-xl md:bottom-4">
         {id && (

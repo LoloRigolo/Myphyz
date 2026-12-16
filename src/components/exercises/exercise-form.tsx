@@ -3,7 +3,7 @@
 import { Activity, Clock, Hash, Plus, Ruler, Weight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Button, Card, cn, Field, Input, Label, Segmented, Textarea } from "@/components/ui";
+import { Alert, Button, Card, Chip, cn, Field, IconTile, Input, Label, optionClass, Segmented, Textarea } from "@/components/ui";
 import { createExercise, deleteExercise, updateExercise } from "@/lib/actions/exercises";
 import {
   activeMetrics,
@@ -89,26 +89,16 @@ export function ExerciseForm({ initial = DEFAULT }: { initial?: Initial }) {
           <Label>Groupe musculaire</Label>
           <div className="flex flex-wrap gap-1.5">
             {MUSCLES.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setMuscle(m.id)}
-                className={cn(
-                  "rounded-full border px-3 py-1 text-sm transition-colors",
-                  muscle === m.id
-                    ? "border-accent bg-accent/10 text-accent"
-                    : "border-line text-muted hover:text-fg",
-                )}
-              >
+              <Chip key={m.id} active={muscle === m.id} onClick={() => setMuscle(m.id)}>
                 {m.label}
-              </button>
+              </Chip>
             ))}
           </div>
         </div>
       </Card>
 
       <Card className="p-5">
-        <h2 className="font-display text-2xl font-bold uppercase">Ce que tu mesures</h2>
+        <h2 className="text-title">Ce que tu mesures</h2>
         <p className="text-sm text-muted">Pars d&apos;un modèle puis ajuste les unités comme tu veux.</p>
 
         <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -120,10 +110,7 @@ export function ExerciseForm({ initial = DEFAULT }: { initial?: Initial }) {
                 setMetrics(p.metrics);
                 setCustomDraft("");
               }}
-              className={cn(
-                "rounded-xl border p-3 text-left transition-colors",
-                presetId === p.id ? "border-accent bg-accent/10" : "border-line bg-surface-2 hover:border-faint",
-              )}
+              className={optionClass(presetId === p.id, "p-3 text-left")}
             >
               <p className={cn("font-semibold text-sm", presetId === p.id && "text-accent")}>{p.label}</p>
               <p className="text-xs text-muted">{p.hint}</p>
@@ -253,9 +240,7 @@ export function ExerciseForm({ initial = DEFAULT }: { initial?: Initial }) {
       </Card>
 
       {error && (
-        <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
-          {error}
-        </p>
+        <Alert>{error}</Alert>
       )}
 
       <div className="flex items-center gap-3">
@@ -290,7 +275,9 @@ function MetricRow({
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
       <div className="flex items-center gap-3 min-w-0">
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-surface-2 text-muted">{icon}</span>
+        <IconTile size="sm" tone="muted">
+          {icon}
+        </IconTile>
         <div className="min-w-0">
           <p className="text-sm font-medium">{title}</p>
           <p className="text-xs text-faint">{desc}</p>
@@ -305,14 +292,14 @@ function SetPreview({ metrics }: { metrics: ExerciseMetrics }) {
   const keys = activeMetrics(metrics);
   return (
     <div className="mt-5 rounded-xl border border-dashed border-line p-4">
-      <p className="text-[11px] font-medium uppercase tracking-wider text-muted mb-2">Une série ressemblera à</p>
+      <p className="text-label text-muted mb-2">Une série ressemblera à</p>
       {keys.length === 0 ? (
         <p className="text-sm text-danger">Choisis au moins une mesure.</p>
       ) : (
         <div className="flex flex-wrap gap-2">
           {keys.map((k) => (
             <div key={k} className="rounded-lg bg-surface-2 px-3 py-2">
-              <p className="text-[10px] uppercase tracking-wider text-faint">{metricName(metrics, k)}</p>
+              <p className="text-micro text-faint">{metricName(metrics, k)}</p>
               <p className="font-display text-xl font-bold">
                 {EXAMPLES[k](metrics)} <span className="text-sm text-muted">{unitLabel(metrics, k)}</span>
               </p>

@@ -70,7 +70,7 @@ export async function WorkoutSummary({
     <div className="max-w-3xl">
       <div className="mb-6 flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent mb-1">
+          <p className="text-kicker text-accent mb-1">
             {ownerName ? `${ownerName} · ` : ""}
             {formatDay(w.startedAt)} · {formatTime(w.startedAt)}
           </p>

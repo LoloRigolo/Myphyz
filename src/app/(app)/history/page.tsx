@@ -49,7 +49,7 @@ export default async function HistoryPage({ searchParams }: PageProps<"/history"
         <div className="space-y-6">
           {months.map((m) => (
             <section key={m.label}>
-              <h2 className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-muted">
+              <h2 className="mb-2 text-kicker text-muted">
                 {m.label} <span className="text-faint">· {m.items.length} séance{m.items.length > 1 ? "s" : ""}</span>
               </h2>
               <Card className="divide-y divide-line overflow-hidden">

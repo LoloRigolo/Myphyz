@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, Copy, Minus, Play, Plus, StickyNote, Trash2 } from 
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { ExercisePicker, type PickerExercise } from "@/components/exercise-picker";
-import { Button, Card, cn, EmptyState, Field, Input, NumInput, Textarea } from "@/components/ui";
+import { Alert, Button, Card, cn, EmptyState, Field, Input, NumInput, Textarea } from "@/components/ui";
 import { deleteProgram, duplicateProgram, saveProgram } from "@/lib/actions/programs";
 import { startWorkout } from "@/lib/actions/workouts";
 import {
@@ -186,9 +186,7 @@ export function ProgramBuilder({
       )}
 
       {error && (
-        <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
-          {error}
-        </p>
+        <Alert>{error}</Alert>
       )}
 
       <div className="sticky bottom-20 md:bottom-4 z-20 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface/95 p-2 backdrop-blur-xl">
@@ -306,7 +304,7 @@ function ProgramItemCard({
 
         <div className="mt-4 flex flex-wrap items-end gap-3">
           <div>
-            <p className="mb-1 text-[10px] font-medium uppercase tracking-wider text-muted">Séries</p>
+            <p className="mb-1 text-micro font-medium text-muted">Séries</p>
             <div className="flex items-center rounded-lg border border-line bg-surface-2">
               <button
                 type="button"
@@ -330,7 +328,7 @@ function ProgramItemCard({
           <span className="pb-2 text-faint">×</span>
           {keys.map((k) => (
             <div key={k} className="w-20">
-              <p className="mb-1 truncate text-[10px] font-medium uppercase tracking-wider text-muted">
+              <p className="mb-1 truncate text-micro font-medium text-muted">
                 {metricName(m, k)} <span className="normal-case text-faint">{k !== "reps" && k !== "custom" ? unitLabel(m, k) : ""}</span>
               </p>
               <NumInput
@@ -344,7 +342,7 @@ function ProgramItemCard({
             </div>
           ))}
           <div className="w-24">
-            <p className="mb-1 text-[10px] font-medium uppercase tracking-wider text-muted">Repos (s)</p>
+            <p className="mb-1 text-micro font-medium text-muted">Repos (s)</p>
             <NumInput
               ariaLabel="Repos en secondes"
               value={item.restSec}
