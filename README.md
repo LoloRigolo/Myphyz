@@ -15,6 +15,10 @@ Carnet de muscu entre potes : on écrit ses programmes, on suit sa séance en di
 
 > Tous les inscrits voient les séances de tout le monde : c'est fait pour un petit groupe. Mets un `SIGNUP_CODE` pour que seuls tes potes puissent s'inscrire.
 
+## Design
+
+Couleurs, polices, arrondis et composants de base sont centralisés : voir [DESIGN.md](DESIGN.md). La page `/design` montre tous les composants avec le thème actuel.
+
 ## En local
 
 ```bash
