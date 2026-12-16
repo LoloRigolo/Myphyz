@@ -31,6 +31,9 @@ const FOOD_COLS = {
   carbs: true,
   fat: true,
   fiber: true,
+  sugars: true,
+  salt: true,
+  micros: true,
   servingSize: true,
   servingLabel: true,
 } as const;
@@ -161,6 +164,9 @@ const FOOD_ROW = {
   carbs: food.carbs,
   fat: food.fat,
   fiber: food.fiber,
+  sugars: food.sugars,
+  salt: food.salt,
+  micros: food.micros,
   servingSize: food.servingSize,
   servingLabel: food.servingLabel,
 };

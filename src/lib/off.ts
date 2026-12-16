@@ -1,4 +1,5 @@
 import "server-only";
+import { microsFromOff, offNumber } from "./micros";
 import type { FoodInput } from "./validation";
 
 /**
@@ -46,10 +47,7 @@ async function get(url: string) {
   return res.json();
 }
 
-const n = (v: unknown) => {
-  const x = typeof v === "string" ? Number(v.replace(",", ".")) : typeof v === "number" ? v : NaN;
-  return Number.isFinite(x) && x >= 0 ? x : null;
-};
+const n = offNumber;
 const round = (x: number, d = 1) => Math.round(x * 10 ** d) / 10 ** d;
 const clamp = (x: number | null, max: number) => (x === null ? null : Math.min(max, round(x)));
 
@@ -89,6 +87,7 @@ export function toDraft(p: OffProduct): OffDraft | null {
     fiber: clamp(n(nu.fiber_100g), 100),
     sugars: clamp(n(nu.sugars_100g), 100),
     salt: clamp(n(nu.salt_100g), 100),
+    micros: microsFromOff(nu),
     servingSize: serving && serving <= 5000 ? round(serving) : null,
     servingLabel: serving && p.serving_size ? p.serving_size.trim().slice(0, 30) : null,
     imageUrl: image && image.length <= 500 ? image : null,
