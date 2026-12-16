@@ -1,5 +1,6 @@
 import { relations, sql } from "drizzle-orm";
 import { index, integer, primaryKey, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import type { Micros } from "@/lib/micros";
 import type { ExerciseMetrics } from "@/lib/units";
 
 const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;
@@ -240,6 +241,8 @@ export const food = sqliteTable(
     fiber: real("fiber"),
     sugars: real("sugars"),
     salt: real("salt"),
+    /** vitamines, minéraux… pour 100 g / ml, dans l'unité de chaque nutriment (voir lib/micros) */
+    micros: text("micros", { mode: "json" }).$type<Micros>(),
     /** taille d'une portion, dans l'unité de base (g / ml) */
     servingSize: real("serving_size"),
     servingLabel: text("serving_label"),

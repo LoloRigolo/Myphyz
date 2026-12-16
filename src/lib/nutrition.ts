@@ -1,4 +1,5 @@
 /** Calculs nutrition partagés (client + serveur). */
+import type { Micros } from "./micros";
 
 export type Macros = { kcal: number; protein: number; carbs: number; fat: number; fiber: number };
 export const ZERO_MACROS: Macros = { kcal: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 };
@@ -134,13 +135,14 @@ export type FoodItem = FoodNutrients & {
   brand: string | null;
   barcode: string | null;
   imageUrl: string | null;
+  sugars: number | null;
+  salt: number | null;
+  micros: Micros | null;
 };
 
 /** Brouillon Open Food Facts (pas encore dans la bibliothèque). */
 export type FoodDraft = Omit<FoodItem, "id"> & {
   barcode: string;
-  sugars: number | null;
-  salt: number | null;
   source: "off" | "manual";
 };
 

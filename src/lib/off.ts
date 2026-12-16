@@ -1,4 +1,5 @@
 import "server-only";
+import { microsFromOff } from "./micros";
 import type { FoodInput } from "./validation";
 
 /**
@@ -89,6 +90,7 @@ export function toDraft(p: OffProduct): OffDraft | null {
     fiber: clamp(n(nu.fiber_100g), 100),
     sugars: clamp(n(nu.sugars_100g), 100),
     salt: clamp(n(nu.salt_100g), 100),
+    micros: microsFromOff(nu),
     servingSize: serving && serving <= 5000 ? round(serving) : null,
     servingLabel: serving && p.serving_size ? p.serving_size.trim().slice(0, 30) : null,
     imageUrl: image && image.length <= 500 ? image : null,

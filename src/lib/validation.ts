@@ -1,5 +1,6 @@
 import { z } from "zod";
 import "./zod-fr";
+import { cleanMicros, MICRO_KEYS, type MicroKey, microMax } from "./micros";
 
 export const metricsSchema = z
   .object({
@@ -82,6 +83,10 @@ export const foodInput = z.object({
   fiber: optPer100(100),
   sugars: optPer100(100),
   salt: optPer100(100),
+  micros: z
+    .object(Object.fromEntries(MICRO_KEYS.map((k) => [k, z.number().min(0).max(microMax(k)).nullish()])) as Record<MicroKey, z.ZodOptional<z.ZodNullable<z.ZodNumber>>>)
+    .nullish()
+    .transform((m) => cleanMicros(m)),
   servingSize: z.number().positive().max(5000).nullable(),
   servingLabel: z.string().trim().max(30).nullable(),
   imageUrl: z.url().max(500).nullable(),

@@ -2,6 +2,7 @@ import "server-only";
 import { and, asc, desc, eq, gte, lte, max, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { bodyWeight, food, foodLog, meal, nutritionProfile } from "@/db/schema";
+import { sumNutrients, type NutrientTotal } from "./micros";
 import { type FoodItem, macrosFor, type Macros, sumMacros, ZERO_MACROS } from "./nutrition";
 
 const FOOD_SELECT = {
@@ -16,6 +17,9 @@ const FOOD_SELECT = {
   carbs: food.carbs,
   fat: food.fat,
   fiber: food.fiber,
+  sugars: food.sugars,
+  salt: food.salt,
+  micros: food.micros,
   servingSize: food.servingSize,
   servingLabel: food.servingLabel,
 };
@@ -61,6 +65,9 @@ const FOOD_COLUMNS = {
   carbs: true,
   fat: true,
   fiber: true,
+  sugars: true,
+  salt: true,
+  micros: true,
   servingSize: true,
   servingLabel: true,
 } as const;
@@ -74,7 +81,10 @@ export type LogEntry = {
   macros: Macros;
 };
 
-export async function dayLog(userId: string, day: string): Promise<{ entries: LogEntry[]; totals: Macros }> {
+export async function dayLog(
+  userId: string,
+  day: string,
+): Promise<{ entries: LogEntry[]; totals: Macros; nutrients: NutrientTotal[] }> {
   const rows = await db.query.foodLog.findMany({
     where: and(eq(foodLog.userId, userId), eq(foodLog.day, day)),
     orderBy: [asc(foodLog.createdAt)],
@@ -88,7 +98,11 @@ export async function dayLog(userId: string, day: string): Promise<{ entries: Lo
     food: r.food,
     macros: macrosFor(r.food, r.quantity),
   }));
-  return { entries, totals: entries.length ? sumMacros(entries.map((e) => e.macros)) : ZERO_MACROS };
+  return {
+    entries,
+    totals: entries.length ? sumMacros(entries.map((e) => e.macros)) : ZERO_MACROS,
+    nutrients: sumNutrients(entries.map((e) => ({ quantity: e.quantity, ...e.food }))),
+  };
 }
 
 export async function getProfile(userId: string) {

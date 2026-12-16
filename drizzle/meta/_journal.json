@@ -15,6 +15,13 @@
       "when": 1797355574693,
       "tag": "0001_daffy_revanche",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797425953873,
+      "tag": "0002_small_manta",
+      "breakpoints": true
     }
   ]
 }

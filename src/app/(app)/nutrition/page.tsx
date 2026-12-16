@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ColumnChart } from "@/components/charts/charts";
 import { DayLog } from "@/components/nutrition/day-log";
 import { MacroMeter, MACROS } from "@/components/nutrition/macro-ui";
+import { MicrosButton } from "@/components/nutrition/micros-sheet";
 import { WeightCard } from "@/components/nutrition/weight-card";
 import { Card, cn, iconButtonClass, LinkButton, ProgressBar } from "@/components/ui";
 import { dayKey, dayToDate, isDayKey, shiftDay } from "@/lib/dates";
@@ -51,6 +52,12 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
   // Titre court (jour de la semaine), date complète en dessous
   const label = isToday ? "Aujourd'hui" : day === shiftDay(today, -1) ? "Hier" : weekdayFmt.format(dayToDate(day));
   const dateLabel = (day.slice(0, 4) === today.slice(0, 4) ? dateFmt : dateYearFmt).format(dayToDate(day));
+
+  const micros = log.entries.length > 0 && (
+    <div className="mt-4 flex justify-end border-t border-line pt-3">
+      <MicrosButton nutrients={log.nutrients} entries={log.entries.length} bare={log.entries.filter((e) => !e.food.micros).length} />
+    </div>
+  );
 
   const weekData = Array.from({ length: 7 }, (_, i) => {
     const d = shiftDay(weekFrom, i);
@@ -130,6 +137,7 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
                 />
               ))}
             </div>
+            {micros}
           </>
         ) : (
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
@@ -145,6 +153,7 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
             </LinkButton>
           </div>
         )}
+        {!profile && micros}
       </Card>
 
       <DayLog day={day} isToday={isToday} entries={log.entries} foods={foods} meals={meals.map(({ id, name, kcal, count }) => ({ id, name, kcal, count }))} />

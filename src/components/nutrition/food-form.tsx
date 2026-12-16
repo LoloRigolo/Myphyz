@@ -1,10 +1,11 @@
 "use client";
 
-import { Loader2, ScanBarcode, Trash2 } from "lucide-react";
+import { ChevronDown, Loader2, ScanBarcode, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Alert, Button, Card, Field, Input, NumInput, Segmented } from "@/components/ui";
+import { Alert, Button, Card, cn, Field, Input, labelClass, NumInput, Segmented } from "@/components/ui";
 import { createFood, deleteFood, lookupBarcode, updateFood } from "@/lib/actions/nutrition";
+import { cleanMicros, MICRO_GROUPS, type MicroKey, type Micros } from "@/lib/micros";
 import { fmt } from "@/lib/nutrition";
 import type { FoodInput } from "@/lib/validation";
 import { BarcodeScanner } from "./barcode-scanner";
@@ -30,6 +31,7 @@ const EMPTY_FOOD: Draft = {
   fiber: null,
   sugars: null,
   salt: null,
+  micros: null,
   servingSize: null,
   servingLabel: null,
   imageUrl: null,
@@ -178,6 +180,8 @@ export function FoodForm({ id, initial, barcode = null }: { id?: string; initial
         </div>
       </Card>
 
+      <MicrosCard unit={u} value={d.micros} onChange={(m) => set("micros", m)} />
+
       <Card className="space-y-3 p-5">
         <h2 className="text-title leading-none">Portion</h2>
         <p className="text-sm text-muted">Pour saisir « 1 pot » ou « 2 tranches » au lieu de peser.</p>
@@ -221,5 +225,46 @@ export function FoodForm({ id, initial, barcode = null }: { id?: string; initial
 
       {scanning && <BarcodeScanner onDetected={fromBarcode} onClose={() => setScanning(false)} />}
     </form>
+  );
+}
+
+/** Vitamines, minéraux… repliés par défaut (ouverts s'il y a déjà des valeurs). */
+function MicrosCard({ unit, value, onChange }: { unit: string; value: Micros | null; onChange: (m: Micros | null) => void }) {
+  const filled = Object.keys(value ?? {}).length;
+  const [open, setOpen] = useState(filled > 0);
+  const setOne = (k: MicroKey, v: number | null) => onChange(cleanMicros({ ...value, [k]: v }));
+
+  return (
+    <Card className="p-5">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-center justify-between gap-3 text-left">
+        <span>
+          <span className="text-title block leading-none">Micronutriments</span>
+          <span className="mt-1.5 block text-sm text-muted">
+            {filled ? `${filled} renseigné${filled > 1 ? "s" : ""}` : "Vitamines, minéraux, acides gras saturés : optionnel"}
+          </span>
+        </span>
+        <ChevronDown className={cn("h-5 w-5 shrink-0 text-muted transition-transform", open && "rotate-180")} />
+      </button>
+      {open && (
+        <div className="mt-5 space-y-5">
+          <p className="text-sm text-muted">Pour 100 {unit}, comme sur l&apos;étiquette. Laisse vide ce que tu ne connais pas.</p>
+          {MICRO_GROUPS.map((g) => (
+            <div key={g.id}>
+              <p className={labelClass}>{g.label}</p>
+              <div className="grid grid-cols-2 items-end gap-3 sm:grid-cols-3">
+                {(Object.entries(g.items) as [MicroKey, { label: string; unit: string }][]).map(([k, m]) => (
+                  <div key={k}>
+                    <span className="mb-1 block text-xs text-muted">
+                      {m.label} <span className="text-faint">({m.unit})</span>
+                    </span>
+                    <NumInput value={value?.[k] ?? null} onChange={(v) => setOne(k, v)} ariaLabel={`${m.label} pour 100, en ${m.unit}`} placeholder="—" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </Card>
   );
 }
