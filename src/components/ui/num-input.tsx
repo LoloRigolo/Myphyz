@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { formatNumberInput as format, parseNumberInput as parse } from "@/lib/number-input";
 import { cn } from "./cn";
 
 /**
@@ -66,21 +67,4 @@ export function NumInput({
       )}
     />
   );
-}
-
-function format(v: number | null) {
-  if (v === null || v === undefined) return "";
-  return String(Math.round(v * 1000) / 1000).replace(".", ",");
-}
-
-function parse(t: string, clock: "s" | "min" | false): number | null {
-  const s = t.trim();
-  if (!s) return null;
-  if (clock && s.includes(":")) {
-    const [m, sec] = s.split(":");
-    const total = (Number(m) || 0) * 60 + (Number((sec || "0").replace(",", ".")) || 0);
-    return clock === "min" ? total / 60 : total;
-  }
-  const n = Number(s.replace(",", "."));
-  return Number.isFinite(n) ? n : null;
 }
