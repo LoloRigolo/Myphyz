@@ -20,6 +20,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // app iOS (projet à part, voir mobile/README.md)
+    "mobile/**",
   ]),
 ]);
 

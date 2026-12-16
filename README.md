@@ -42,6 +42,10 @@ pnpm check       # lint + types + tests, comme la CI
 
 Chaque pull request vers `dev` ou `main` lance `.github/workflows/ci.yml` : lint, types, tests unitaires et build. Les déploiements (preprod sur `dev`, prod sur `main`) relancent les mêmes vérifications avant de publier.
 
+## App iPhone
+
+Une app iOS (Capacitor) qui charge le site est construite par `.github/workflows/ios.yml` : Myphyz β (preprod) depuis `dev`, Myphyz (prod) depuis `main`. Téléchargement et installation : [mobile/README.md](mobile/README.md).
+
 ## Base de données
 
 | Commande | Rôle |

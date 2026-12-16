@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Myphyz · hors ligne</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0c0e; color: #f2f3f5; font: 16px/1.5 -apple-system, system-ui, sans-serif; }
+      main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; box-sizing: border-box; text-align: center; }
+      .logo { font: 800 44px/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: -1px; }
+      .logo span { color: #c6f432; }
+      p { margin: 0; color: #9a9ea6; max-width: 280px; }
+      button { margin-top: 12px; border: 0; border-radius: 12px; padding: 12px 22px; background: #c6f432; color: #0b0c0e; font: 600 16px/1 inherit; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="logo">M<span>P</span></div>
+      <p><strong style="color:#f2f3f5">Pas de connexion.</strong><br />Myphyz a besoin d'internet pour charger tes séances.</p>
+      <button type="button" onclick="location.replace(window.__MYPHYZ_URL__ || '/')">Réessayer</button>
+    </main>
+  </body>
+</html>

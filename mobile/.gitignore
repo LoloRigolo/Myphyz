@@ -1,0 +1,5 @@
+node_modules/
+# projet Xcode régénéré à chaque build par scripts/build-ios.sh
+ios/
+build/
+dist/

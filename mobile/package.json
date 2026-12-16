@@ -1,0 +1,20 @@
+{
+  "name": "myphyz-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "App iOS Myphyz (Capacitor) : une coque native qui charge le site déployé.",
+  "scripts": {
+    "assets": "capacitor-assets generate --ios --iconBackgroundColor \"#0b0c0e\" --splashBackgroundColor \"#0b0c0e\" --splashBackgroundColorDark \"#0b0c0e\"",
+    "build:ios": "./scripts/build-ios.sh"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "typescript": "^7.0.2"
+  }
+}
