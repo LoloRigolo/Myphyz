@@ -3,7 +3,7 @@
 import { Loader2, ScanBarcode, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Button, Card, Field, Input, NumInput, Segmented } from "@/components/ui";
+import { Alert, Button, Card, Field, Input, NumInput, Segmented } from "@/components/ui";
 import { createFood, deleteFood, lookupBarcode, updateFood } from "@/lib/actions/nutrition";
 import { fmt } from "@/lib/nutrition";
 import type { FoodInput } from "@/lib/validation";
@@ -109,7 +109,11 @@ export function FoodForm({ id, initial, barcode = null }: { id?: string; initial
             Scanner pour remplir
           </Button>
         </div>
-        {info && <p className="rounded-xl bg-info/10 px-3 py-2 text-sm text-info">{info}</p>}
+        {info && (
+          <Alert tone="info" role="status">
+            {info}
+          </Alert>
+        )}
         <Field label="Nom" htmlFor="food-name">
           <Input id="food-name" required maxLength={80} value={d.name} onChange={(e) => set("name", e.target.value)} placeholder="Skyr nature" />
         </Field>
@@ -131,7 +135,7 @@ export function FoodForm({ id, initial, barcode = null }: { id?: string; initial
 
       <Card className="space-y-4 p-5">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-display text-2xl font-bold uppercase leading-none">Pour 100 {u}</h2>
+          <h2 className="text-title leading-none">Pour 100 {u}</h2>
           <Segmented
             size="sm"
             value={u}
@@ -175,7 +179,7 @@ export function FoodForm({ id, initial, barcode = null }: { id?: string; initial
       </Card>
 
       <Card className="space-y-3 p-5">
-        <h2 className="font-display text-2xl font-bold uppercase leading-none">Portion</h2>
+        <h2 className="text-title leading-none">Portion</h2>
         <p className="text-sm text-muted">Pour saisir « 1 pot » ou « 2 tranches » au lieu de peser.</p>
         <div className="grid grid-cols-2 gap-3">
           <Field label={`Taille (${u})`}>
@@ -188,9 +192,7 @@ export function FoodForm({ id, initial, barcode = null }: { id?: string; initial
       </Card>
 
       {error && (
-        <p role="alert" className="rounded-xl border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
-          {error}
-        </p>
+        <Alert>{error}</Alert>
       )}
       <div className="flex gap-2">
         {id && (

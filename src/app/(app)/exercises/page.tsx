@@ -3,7 +3,7 @@ import { ChevronRight, Dumbbell, Plus } from "lucide-react";
 import Link from "next/link";
 import { MetricBadgesInline } from "@/components/metric-badges-inline";
 import { SeedButton } from "@/components/exercises/seed-button";
-import { Card, EmptyState, LinkButton, PageHeader } from "@/components/ui";
+import { Card, EmptyState, LinkButton, PageHeader, rowClass } from "@/components/ui";
 import { db } from "@/db";
 import { exercise } from "@/db/schema";
 import { requireUser } from "@/lib/session";
@@ -57,7 +57,7 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/exerci
         <div className="space-y-6">
           {groups.map((g) => (
             <section key={g.id}>
-              <h2 className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-muted">
+              <h2 className="mb-2 text-kicker text-muted">
                 {g.label} <span className="text-faint">· {g.items.length}</span>
               </h2>
               <Card className="divide-y divide-line overflow-hidden">
@@ -65,7 +65,7 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/exerci
                   <Link
                     key={ex.id}
                     href={`/exercises/${ex.id}`}
-                    className="flex items-center gap-3 px-4 py-3 hover:bg-surface-2 transition-colors"
+                    className={rowClass}
                   >
                     <div className="min-w-0 flex-1">
                       <p className="font-medium truncate">{ex.name}</p>

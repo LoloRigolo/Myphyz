@@ -13,7 +13,7 @@ export function WorkoutRow({ w, href }: { w: WorkoutListItem; href?: string }) {
   return (
     <Link href={href ?? `/workout/${w.id}`} className="flex items-center gap-4 px-4 py-3 hover:bg-surface-2 transition-colors">
       <div className="w-11 shrink-0 text-center">
-        <p className="text-[10px] uppercase tracking-wider text-faint">{DOW.format(w.startedAt).replace(".", "")}</p>
+        <p className="text-micro text-faint">{DOW.format(w.startedAt).replace(".", "")}</p>
         <p className="font-display text-2xl font-bold leading-none">{formatShort(w.startedAt).split(" ")[0]}</p>
       </div>
       <div className="min-w-0 flex-1">

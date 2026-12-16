@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { formatVolume } from "@/lib/metrics";
 
-/* Couleurs des marques : #7ea812 validé (bande de luminosité + contraste) sur la surface sombre ;
-   le vert vif de la marque sert uniquement à mettre en avant la période en cours. */
-const MARK = "#7ea812";
-const MARK_HOVER = "#93c21a";
-const HIGHLIGHT = "#c6f432";
-const SURFACE = "#14161a";
-const GRID = "#2a2e36";
-const AXIS_TEXT = "#8d939e";
+/* Couleurs : variables --color-chart-* de src/styles/theme.css.
+   La couleur vive de la marque sert uniquement à mettre en avant la période en cours / les records. */
+const MARK = "var(--color-chart-mark)";
+const MARK_HOVER = "var(--color-chart-mark-hover)";
+const HIGHLIGHT = "var(--color-chart-highlight)";
+const SURFACE = "var(--color-surface)";
+const GRID = "var(--color-chart-grid)";
+const AXIS_TEXT = "var(--color-chart-axis)";
 
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);

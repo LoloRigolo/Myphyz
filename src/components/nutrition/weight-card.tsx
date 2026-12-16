@@ -3,7 +3,7 @@
 import { Scale } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Button, Card, NumInput } from "@/components/ui";
+import { Button, Card, IconTile, NumInput } from "@/components/ui";
 import { logWeight } from "@/lib/actions/nutrition";
 import { fmt } from "@/lib/nutrition";
 
@@ -25,11 +25,11 @@ export function WeightCard({
 
   return (
     <Card className="flex flex-wrap items-center gap-3 p-4">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent">
+      <IconTile>
         <Scale className="h-5 w-5" />
-      </span>
+      </IconTile>
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-muted">Pesée</p>
+        <p className="text-label text-muted">Pesée</p>
         <p className="text-sm">
           {current !== null ? (
             <>

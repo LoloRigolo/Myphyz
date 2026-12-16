@@ -3,7 +3,7 @@ import { Apple, ArrowRight, Flame, Play, Scale } from "lucide-react";
 import Link from "next/link";
 import { WorkoutRow } from "@/components/history/workout-row";
 import { StartButton } from "@/components/start-button";
-import { Card, LinkButton, Stat } from "@/components/ui";
+import { Card, IconTile, LinkButton, ProgressBar, Stat } from "@/components/ui";
 import { db } from "@/db";
 import { program, workout } from "@/db/schema";
 import { addDays, dayKey, startOfWeek } from "@/lib/dates";
@@ -51,21 +51,21 @@ export default async function Dashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent mb-1">{greeting(now)}</p>
+        <p className="text-kicker text-accent mb-1">{greeting(now)}</p>
         <h1 className="font-display text-5xl sm:text-6xl font-extrabold uppercase leading-none">{firstName}</h1>
       </div>
 
       {active && (
         <Link
           href={`/workout/${active.id}`}
-          className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-accent/40 bg-accent/10 p-4 transition-colors hover:bg-accent/15"
+          className="group flex items-center gap-4 rounded-card border border-accent/40 bg-accent/10 p-4 transition-colors hover:bg-accent/15"
         >
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent text-accent-ink">
+          <IconTile size="lg" tone="solid">
             <Play className="h-5 w-5" fill="currentColor" />
-          </span>
+          </IconTile>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-medium uppercase tracking-wider text-accent">Séance en cours</p>
-            <p className="truncate font-display text-2xl font-bold uppercase leading-tight">{active.name}</p>
+            <p className="truncate text-title leading-tight">{active.name}</p>
           </div>
           <ArrowRight className="h-5 w-5 text-accent transition-transform group-hover:translate-x-1" />
         </Link>
@@ -89,30 +89,29 @@ export default async function Dashboard() {
 
       <Link
         href="/nutrition"
-        className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-line bg-surface p-4 transition-colors hover:border-accent/30"
+        className="group flex items-center gap-4 rounded-card border border-line bg-surface p-4 transition-colors hover:border-accent/30"
       >
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+        <IconTile tone="soft">
           <Apple className="h-5 w-5" />
-        </span>
+        </IconTile>
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-muted">Nutrition du jour</p>
+          <p className="text-label text-muted">Nutrition du jour</p>
           <p className="font-display text-2xl font-bold leading-tight tabular">
             {fmt(food.totals.kcal)}
             {profile && <span className="text-base font-semibold text-muted"> / {fmt(profile.targetKcal)}</span>}
             <span className="ml-1 text-base font-semibold text-muted">kcal</span>
           </p>
           {profile && (
-            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-              <div
-                className={food.totals.kcal > profile.targetKcal ? "h-full rounded-full bg-warn" : "h-full rounded-full bg-accent"}
-                style={{ width: `${Math.min(100, (food.totals.kcal / profile.targetKcal) * 100)}%` }}
-              />
-            </div>
+            <ProgressBar
+              className="mt-1.5 h-1.5"
+              value={food.totals.kcal / profile.targetKcal}
+              tone={food.totals.kcal > profile.targetKcal ? "warn" : "accent"}
+            />
           )}
         </div>
         {weight && (
           <div className="shrink-0 border-l border-line pl-4 text-right">
-            <p className="flex items-center justify-end gap-1 text-[11px] font-medium uppercase tracking-wider text-muted">
+            <p className="flex items-center justify-end gap-1 text-label text-muted">
               <Scale className="h-3 w-3" /> Poids
             </p>
             <p className="font-display text-2xl font-bold leading-tight tabular">
@@ -142,7 +141,7 @@ export default async function Dashboard() {
               {programs.map((p) => (
                 <Card key={p.id} className="flex items-center gap-3 p-3 pl-4">
                   <Link href={`/programs/${p.id}`} className="min-w-0 flex-1">
-                    <p className="truncate font-display text-2xl font-bold uppercase leading-tight">{p.name}</p>
+                    <p className="truncate text-title leading-tight">{p.name}</p>
                     <p className="text-xs text-faint">{p.items.length} exos</p>
                   </Link>
                   <StartButton programId={p.id} label="Go" />
@@ -187,7 +186,7 @@ export default async function Dashboard() {
 function SectionTitle({ title, href, link }: { title: string; href: string; link: string }) {
   return (
     <div className="mb-3 flex items-baseline justify-between gap-3">
-      <h2 className="font-display text-2xl font-bold uppercase">{title}</h2>
+      <h2 className="text-title">{title}</h2>
       <Link href={href} className="shrink-0 text-sm text-muted hover:text-accent">
         {link} →
       </Link>

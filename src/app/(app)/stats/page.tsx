@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BarList, ColumnChart, LineChart } from "@/components/charts/charts";
 import { ExerciseSelect } from "@/components/stats/exercise-select";
-import { Card, cn, EmptyState, LinkButton, PageHeader, Stat } from "@/components/ui";
+import { Card, chipClass, EmptyState, LinkButton, PageHeader, Stat } from "@/components/ui";
 import { db } from "@/db";
 import { exercise, workoutExercise } from "@/db/schema";
 import { formatMinutes, formatShort } from "@/lib/dates";
@@ -59,10 +59,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
             href={qs({ range: r.id })}
             scroll={false}
             aria-current={r.id === range.id ? "page" : undefined}
-            className={cn(
-              "shrink-0 rounded-full border px-3.5 py-1.5 text-sm transition-colors",
-              r.id === range.id ? "border-fg bg-fg text-bg font-medium" : "border-line text-muted hover:text-fg",
-            )}
+            className={chipClass({ active: r.id === range.id, variant: "solid", size: "md" })}
           >
             {r.label}
           </Link>
@@ -218,7 +215,7 @@ function ExerciseProgress({ progress }: { progress: NonNullable<Awaited<ReturnTy
       <Card className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-line text-left text-[11px] uppercase tracking-wider text-muted">
+            <tr className="border-b border-line text-left text-label text-muted">
               <th className="px-4 py-2.5 font-medium">Date</th>
               <th className="px-4 py-2.5 font-medium">Meilleure série</th>
               <th className="px-4 py-2.5 text-right font-medium">{PRIMARY_LABEL[p]}</th>

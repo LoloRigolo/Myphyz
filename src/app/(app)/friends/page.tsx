@@ -2,7 +2,7 @@ import { and, asc, countDistinct, eq, gte, isNotNull, max, sql } from "drizzle-o
 import { Crown, Users } from "lucide-react";
 import Link from "next/link";
 import { FeedRow } from "@/components/friends/feed-item";
-import { Avatar, Card, cn, EmptyState, PageHeader } from "@/components/ui";
+import { Avatar, Card, cn, EmptyState, PageHeader, rowClass } from "@/components/ui";
 import { db } from "@/db";
 import { user, workout, workoutExercise, workoutSet } from "@/db/schema";
 import { relativeDay, startOfWeek } from "@/lib/dates";
@@ -64,7 +64,7 @@ export default async function FriendsPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <section>
-          <h2 className="mb-3 font-display text-2xl font-bold uppercase">Classement de la semaine</h2>
+          <h2 className="mb-3 text-title">Classement de la semaine</h2>
           <Card className="divide-y divide-line overflow-hidden">
             {board.map((u, i) => {
               const vol = formatVolume(u.volume);
@@ -73,7 +73,7 @@ export default async function FriendsPage() {
                 <Link
                   key={u.id}
                   href={isMe ? "/stats" : `/friends/${u.id}`}
-                  className={cn("flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-2", isMe && "bg-accent/[0.04]")}
+                  className={cn(rowClass, isMe && "bg-accent/[0.04]")}
                 >
                   <span className="w-6 text-center font-display text-xl font-bold text-faint tabular">
                     {i === 0 && u.sessions > 0 ? <Crown className="mx-auto h-5 w-5 text-warn" aria-label="Premier" /> : i + 1}
@@ -100,7 +100,7 @@ export default async function FriendsPage() {
         </section>
 
         <section>
-          <h2 className="mb-3 font-display text-2xl font-bold uppercase">Fil d&apos;activité</h2>
+          <h2 className="mb-3 text-title">Fil d&apos;activité</h2>
           {feed.length === 0 ? (
             <p className="text-sm text-muted">Aucune séance terminée pour l&apos;instant.</p>
           ) : (

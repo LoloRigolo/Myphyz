@@ -58,10 +58,16 @@
   --font-display: var(--font-barlow), var(--font-geist-sans), sans-serif; /* titres */
 
   /* ---------- Arrondis ---------- */
+  /* échelle utilisée partout (rounded-lg, rounded-xl…) : la changer arrondit tout le site */
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  /* par rôle */
   --radius-card: 1.125rem; /* cartes */
-  --radius-control: 0.75rem; /* boutons, champs */
-  --radius-control-sm: 0.5rem; /* petits boutons, boutons-icônes */
-  --radius-sheet: 1.5rem; /* feuilles modales */
+  --radius-control: var(--radius-xl); /* boutons, champs */
+  --radius-control-sm: var(--radius-lg); /* petits boutons, boutons-icônes */
+  --radius-sheet: var(--radius-3xl); /* feuilles modales */
 
   /* ---------- Ombres ---------- */
   --shadow-glow:

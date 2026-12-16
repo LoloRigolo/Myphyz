@@ -1,4 +1,4 @@
-import { cn } from "@/components/ui";
+import { cn, ProgressBar } from "@/components/ui";
 import { fmt, type Macros } from "@/lib/nutrition";
 
 export const MACROS = [
@@ -50,16 +50,7 @@ export function MacroMeter({
           {target !== null && <span className="text-faint"> / {fmt(target)} {unit}</span>}
         </span>
       </div>
-      <div
-        className="mt-1.5 h-2 overflow-hidden rounded-full bg-surface-3"
-        role="meter"
-        aria-label={label}
-        aria-valuemin={0}
-        aria-valuemax={target ?? undefined}
-        aria-valuenow={Math.round(value)}
-      >
-        <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${pct * 100}%`, background: color }} />
-      </div>
+      <ProgressBar className="mt-1.5 h-2" value={pct} color={color} label={label} max={target ?? undefined} now={Math.round(value)} />
     </div>
   );
 }

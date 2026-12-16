@@ -48,7 +48,7 @@ export function RestTimer({ rest, onChange }: { rest: Rest | null; onChange: (r:
         </div>
         <div className="flex items-center gap-2 p-3">
           <div className="min-w-0 flex-1">
-            <p className={cn("text-[11px] uppercase tracking-wider", done ? "text-accent-ink/70" : "text-muted")}>
+            <p className={cn("text-label", done ? "text-accent-ink/70" : "text-muted")}>
               {done ? "C'est reparti" : "Repos"} · <span className="normal-case">{rest.label}</span>
             </p>
             <p className="font-display text-4xl font-extrabold leading-none tabular">
@@ -83,7 +83,7 @@ function TimerBtn({ label, onClick, children }: { label: string; onClick: () => 
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="flex h-11 min-w-11 items-center justify-center gap-0.5 rounded-xl bg-black/20 px-2 hover:bg-black/30"
+      className="flex h-11 min-w-11 items-center justify-center gap-0.5 rounded-control bg-black/20 px-2 hover:bg-black/30"
     >
       {children}
     </button>

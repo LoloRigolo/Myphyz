@@ -53,16 +53,22 @@ const iconSizes = {
   lg: "h-10 w-10 rounded-control",
 };
 
-export function iconButtonClass({
-  size = "md",
-  tone = "muted",
-  active = false,
-  className,
-}: { size?: keyof typeof iconSizes; tone?: "muted" | "faint"; active?: boolean; className?: string } = {}) {
+type IconButtonStyle = {
+  size?: keyof typeof iconSizes;
+  /** couleur au repos */
+  tone?: "muted" | "faint";
+  /** survol en rouge (supprimer, retirer) */
+  destructive?: boolean;
+  active?: boolean;
+};
+
+export function iconButtonClass({ size = "md", tone = "muted", destructive = false, active = false, className }: IconButtonStyle & { className?: string } = {}) {
   return cn(
     "grid shrink-0 place-items-center transition-colors disabled:opacity-25",
     iconSizes[size],
-    active ? "text-accent" : cn(tone === "faint" ? "text-faint" : "text-muted", "hover:bg-surface-2 hover:text-fg"),
+    active
+      ? "text-accent"
+      : cn(tone === "faint" ? "text-faint" : "text-muted", "hover:bg-surface-2", destructive ? "hover:text-danger" : "hover:text-fg"),
     className,
   );
 }
@@ -72,22 +78,18 @@ export function IconButton({
   label,
   size,
   tone,
+  destructive,
   active,
   className,
   type = "button",
   ...props
-}: Omit<ComponentProps<"button">, "aria-label"> & {
-  label: string;
-  size?: keyof typeof iconSizes;
-  tone?: "muted" | "faint";
-  active?: boolean;
-}) {
+}: Omit<ComponentProps<"button">, "aria-label"> & IconButtonStyle & { label: string }) {
   return (
     <button
       type={type}
       aria-label={label}
       title={props.title ?? label}
-      className={iconButtonClass({ size, tone, active, className })}
+      className={iconButtonClass({ size, tone, destructive, active, className })}
       {...props}
     />
   );

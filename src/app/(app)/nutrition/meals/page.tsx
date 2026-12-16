@@ -33,7 +33,7 @@ export default async function MealsPage() {
             <Link key={m.id} href={`/nutrition/meals/${m.id}`} className="group">
               <Card className="flex h-full items-center gap-3 p-4 transition-colors group-hover:border-accent/30">
                 <div className="min-w-0 flex-1">
-                  <p className="font-display text-2xl font-bold uppercase leading-tight truncate">{m.name}</p>
+                  <p className="text-title leading-tight truncate">{m.name}</p>
                   <p className="mt-0.5 truncate text-xs text-faint">{m.items.map((i) => i.food.name).join(" · ") || "Vide"}</p>
                   <div className="mt-2 flex items-center gap-3">
                     <span className="text-sm font-semibold tabular">{fmt(m.totals.kcal)} kcal</span>

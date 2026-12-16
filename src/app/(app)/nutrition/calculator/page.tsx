@@ -45,7 +45,7 @@ export default async function CalculatorPage() {
       {series.length >= 2 && (
         <Card className="p-4">
           <div className="mb-2 flex items-baseline justify-between gap-2">
-            <h2 className="font-display text-2xl font-bold uppercase leading-none">Poids</h2>
+            <h2 className="text-title leading-none">Poids</h2>
             <p className="text-sm text-muted tabular">
               {fmt(series[0].weightKg, 1)} → <span className="font-semibold text-fg">{fmt(series.at(-1)!.weightKg, 1)} kg</span>
             </p>

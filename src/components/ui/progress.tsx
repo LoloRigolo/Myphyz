@@ -6,6 +6,7 @@ import { cn } from "./cn";
  */
 export function ProgressBar({
   value,
+  tone = "accent",
   color,
   className,
   label,
@@ -13,6 +14,8 @@ export function ProgressBar({
   now,
 }: {
   value: number;
+  /** couleur de remplissage du thème ; `color` (CSS libre) l'emporte */
+  tone?: "accent" | "warn";
   color?: string;
   className?: string;
   label?: string;
@@ -28,7 +31,7 @@ export function ProgressBar({
         : { "aria-hidden": true })}
     >
       <div
-        className={cn("h-full rounded-full transition-[width] duration-500", !color && "bg-accent")}
+        className={cn("h-full rounded-full transition-[width] duration-500", !color && (tone === "warn" ? "bg-warn" : "bg-accent"))}
         style={{ width: `${pct}%`, ...(color ? { background: color } : {}) }}
       />
     </div>
