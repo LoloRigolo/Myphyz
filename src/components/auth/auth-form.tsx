@@ -40,7 +40,7 @@ export function AuthForm({ mode, inviteRequired = false }: { mode: "login" | "si
 
   return (
     <Card className="p-6 sm:p-7 bg-surface/90 backdrop-blur">
-      <h2 className="font-display text-3xl font-bold uppercase">
+      <h2 className="heading text-3xl font-bold">
         {mode === "login" ? "Connexion" : "Créer un compte"}
       </h2>
       <p className="mt-1 text-sm text-muted">

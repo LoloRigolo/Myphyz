@@ -138,7 +138,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
       )}
 
       <section id="progression" className="mt-10">
-        <h2 className="mb-3 font-display text-3xl font-bold uppercase">Progression par exo</h2>
+        <h2 className="mb-3 heading text-3xl font-bold">Progression par exo</h2>
         <Suspense>
           <ExerciseSelect options={options} value={exerciseId} />
         </Suspense>

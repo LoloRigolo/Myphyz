@@ -4,7 +4,7 @@ import { ColumnChart } from "@/components/charts/charts";
 import { DayLog } from "@/components/nutrition/day-log";
 import { MacroMeter, MACROS } from "@/components/nutrition/macro-ui";
 import { WeightCard } from "@/components/nutrition/weight-card";
-import { Card, cn, LinkButton, ProgressBar } from "@/components/ui";
+import { Card, cn, iconButtonClass, LinkButton, ProgressBar } from "@/components/ui";
 import { dayKey, dayToDate, isDayKey, shiftDay } from "@/lib/dates";
 import { fmt } from "@/lib/nutrition";
 import { dayLog, foodLibrary, getProfile, kcalByDay, mealList } from "@/lib/nutrition-queries";
@@ -72,12 +72,12 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
         <Link
           href={`/nutrition?day=${shiftDay(day, -1)}`}
           aria-label="Jour précédent"
-          className="grid h-10 w-10 place-items-center rounded-xl border border-line text-muted hover:text-fg"
+          className={iconButtonClass({ size: "lg", className: "border border-line" })}
         >
           <ChevronLeft className="h-5 w-5" />
         </Link>
         <div className="min-w-0 text-center">
-          <h1 className="font-display text-4xl font-bold uppercase leading-none first-letter:uppercase">{label}</h1>
+          <h1 className="heading text-4xl font-bold leading-none first-letter:uppercase">{label}</h1>
           <p className="mt-1 text-sm text-muted">{dateLabel}</p>
           {!isToday && (
             <Link href="/nutrition" className="text-xs text-accent">
@@ -89,7 +89,7 @@ export default async function NutritionPage({ searchParams }: PageProps<"/nutrit
           href={isToday ? "#" : `/nutrition?day=${shiftDay(day, 1)}`}
           aria-label="Jour suivant"
           aria-disabled={isToday}
-          className={cn("grid h-10 w-10 place-items-center rounded-xl border border-line text-muted hover:text-fg", isToday && "pointer-events-none opacity-30")}
+          className={iconButtonClass({ size: "lg", className: cn("border border-line", isToday && "pointer-events-none opacity-30") })}
         >
           <ChevronRight className="h-5 w-5" />
         </Link>

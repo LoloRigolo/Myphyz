@@ -35,7 +35,7 @@ export function LogPastButton({ programs }: { programs: { id: string; name: stri
       </Button>
       <Modal open={open} onClose={close} width="sm" className="space-y-4 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <div className="flex items-start justify-between">
-          <h2 className="font-display text-3xl font-bold uppercase leading-none">Séance oubliée</h2>
+          <h2 className="heading text-3xl font-bold leading-none">Séance oubliée</h2>
           <CloseButton onClick={close} />
         </div>
         <Field label="Quand ?" htmlFor="pastwhen">

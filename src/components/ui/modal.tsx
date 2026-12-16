@@ -80,7 +80,7 @@ export function Sheet({
     <Modal open={open} onClose={onClose} className={cn("flex max-h-[90dvh] flex-col", className)}>
       {title !== undefined && (
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-          <div className="min-w-0 flex-1 font-display text-xl font-bold uppercase leading-tight">{title}</div>
+          <div className="min-w-0 flex-1 heading text-xl font-bold leading-tight">{title}</div>
           <CloseButton onClick={onClose} />
         </div>
       )}

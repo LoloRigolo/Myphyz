@@ -36,7 +36,7 @@ export default async function CalculatorPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase leading-none">Calculateur TDEE</h1>
+        <h1 className="heading text-4xl sm:text-5xl font-bold leading-none">Calculateur TDEE</h1>
         <p className="mt-2 max-w-xl text-sm text-muted">
           Ta dépense calorique du jour, puis tes objectifs de calories et de macros selon ton objectif. Ils s&apos;affichent dans ton journal.
         </p>

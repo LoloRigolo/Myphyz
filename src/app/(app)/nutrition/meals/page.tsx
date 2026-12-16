@@ -14,7 +14,7 @@ export default async function MealsPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-end justify-between gap-3">
-        <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase leading-none">Repas types</h1>
+        <h1 className="heading text-4xl sm:text-5xl font-bold leading-none">Repas types</h1>
         <LinkButton href="/nutrition/meals/new">
           <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Nouveau repas</span>
         </LinkButton>

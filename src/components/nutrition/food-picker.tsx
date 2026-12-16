@@ -301,7 +301,7 @@ export function FoodThumb({ food, className }: { food: { imageUrl: string | null
     // eslint-disable-next-line @next/next/no-img-element
     <img src={food.imageUrl} alt="" loading="lazy" className={cn("h-10 w-10 shrink-0 rounded-control bg-white object-contain", className)} />
   ) : (
-    <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-control bg-surface-2 font-display text-lg font-bold uppercase text-muted", className)} aria-hidden>
+    <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-control bg-surface-2 heading text-lg font-bold text-muted", className)} aria-hidden>
       {food.name.charAt(0)}
     </span>
   );
