@@ -13,7 +13,7 @@ export default async function MealPage({ params }: PageProps<"/nutrition/meals/[
   if (!m) notFound();
   return (
     <div className="max-w-2xl space-y-5">
-      <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase leading-none truncate">{m.name}</h1>
+      <h1 className="heading text-4xl sm:text-5xl font-bold leading-none truncate">{m.name}</h1>
       <MealBuilder
         id={m.id}
         initial={{ name: m.name, notes: m.notes, items: m.items.map((i) => ({ food: i.food, quantity: i.quantity, inPortions: i.inPortions })) }}

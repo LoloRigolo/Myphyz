@@ -52,7 +52,7 @@ export default async function Dashboard() {
     <div className="space-y-8">
       <div>
         <p className="text-kicker text-accent mb-1">{greeting(now)}</p>
-        <h1 className="font-display text-5xl sm:text-6xl font-extrabold uppercase leading-none">{firstName}</h1>
+        <h1 className="heading text-5xl sm:text-6xl font-extrabold leading-none">{firstName}</h1>
       </div>
 
       {active && (

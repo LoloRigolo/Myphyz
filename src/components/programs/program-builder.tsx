@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, Copy, Minus, Play, Plus, StickyNote, Trash2 } from 
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { ExercisePicker, type PickerExercise } from "@/components/exercise-picker";
-import { Alert, Button, Card, cn, EmptyState, Field, Input, NumInput, Textarea } from "@/components/ui";
+import { Alert, Button, Card, EmptyState, Field, IconButton, Input, NumInput, Textarea } from "@/components/ui";
 import { deleteProgram, duplicateProgram, saveProgram } from "@/lib/actions/programs";
 import { startWorkout } from "@/lib/actions/workouts";
 import {
@@ -287,18 +287,18 @@ function ProgramItemCard({
             <p className="text-xs text-faint">{muscleLabel(exercise.muscle)}</p>
           </div>
           <div className="flex shrink-0 items-center">
-            <IconBtn label="Monter" disabled={index === 0} onClick={() => onMove(-1)}>
+            <IconButton size="sm" tone="faint" label="Monter" disabled={index === 0} onClick={() => onMove(-1)}>
               <ArrowUp className="h-4 w-4" />
-            </IconBtn>
-            <IconBtn label="Descendre" disabled={index === count - 1} onClick={() => onMove(1)}>
+            </IconButton>
+            <IconButton size="sm" tone="faint" label="Descendre" disabled={index === count - 1} onClick={() => onMove(1)}>
               <ArrowDown className="h-4 w-4" />
-            </IconBtn>
-            <IconBtn label="Notes" onClick={() => setShowNotes((s) => !s)} active={showNotes}>
+            </IconButton>
+            <IconButton size="sm" tone="faint" label="Notes" onClick={() => setShowNotes((s) => !s)} active={showNotes}>
               <StickyNote className="h-4 w-4" />
-            </IconBtn>
-            <IconBtn label="Retirer" onClick={onRemove}>
+            </IconButton>
+            <IconButton size="sm" tone="faint" label="Retirer" onClick={onRemove}>
               <Trash2 className="h-4 w-4" />
-            </IconBtn>
+            </IconButton>
           </div>
         </div>
 
@@ -365,35 +365,5 @@ function ProgramItemCard({
         )}
       </Card>
     </li>
-  );
-}
-
-function IconBtn({
-  label,
-  children,
-  onClick,
-  disabled,
-  active,
-}: {
-  label: string;
-  children: React.ReactNode;
-  onClick: () => void;
-  disabled?: boolean;
-  active?: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      title={label}
-      aria-label={label}
-      disabled={disabled}
-      onClick={onClick}
-      className={cn(
-        "grid h-8 w-8 place-items-center rounded-lg transition-colors disabled:opacity-25",
-        active ? "text-accent" : "text-faint hover:bg-surface-2 hover:text-fg",
-      )}
-    >
-      {children}
-    </button>
   );
 }

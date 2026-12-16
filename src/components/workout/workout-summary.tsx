@@ -74,7 +74,7 @@ export async function WorkoutSummary({
             {ownerName ? `${ownerName} · ` : ""}
             {formatDay(w.startedAt)} · {formatTime(w.startedAt)}
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase leading-none">{w.name}</h1>
+          <h1 className="heading text-4xl sm:text-5xl font-bold leading-none">{w.name}</h1>
         </div>
         {!readOnly && (
           <LinkButton href={`/workout/${w.id}?edit=1`} variant="secondary">

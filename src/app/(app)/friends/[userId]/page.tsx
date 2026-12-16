@@ -40,7 +40,7 @@ export default async function FriendPage({ params }: PageProps<"/friends/[userId
         <Avatar name={friend.name} size="lg" />
         <div>
           <p className="text-kicker text-accent">Pote</p>
-          <h1 className="font-display text-5xl font-extrabold uppercase leading-none">{friend.name}</h1>
+          <h1 className="heading text-5xl font-extrabold leading-none">{friend.name}</h1>
         </div>
       </div>
 

@@ -74,7 +74,7 @@ export default async function ProgramsPage() {
               <Card key={p.id} className="flex flex-col p-5 hover:border-faint transition-colors">
                 <Link href={`/programs/${p.id}`} className="flex-1">
                   <div className="flex items-start justify-between gap-3">
-                    <h2 className="font-display text-3xl font-bold uppercase leading-none">{p.name}</h2>
+                    <h2 className="heading text-3xl font-bold leading-none">{p.name}</h2>
                     <span className="shrink-0 text-xs text-faint pt-1">
                       {lastAt ? `Fait ${relativeDay(new Date(lastAt))}` : "Jamais fait"}
                     </span>

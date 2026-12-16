@@ -393,7 +393,7 @@ function WorkoutHeader({
             )}
             <span className="ml-2 text-faint normal-case tracking-normal">{saving ? "enregistrement…" : "✓ enregistré"}</span>
           </p>
-          <h1 className="truncate font-display text-3xl font-bold uppercase leading-none">{workout.name}</h1>
+          <h1 className="truncate heading text-3xl font-bold leading-none">{workout.name}</h1>
         </div>
         <div className="text-right">
           <p className="font-display text-3xl font-bold tabular leading-none">{clock}</p>

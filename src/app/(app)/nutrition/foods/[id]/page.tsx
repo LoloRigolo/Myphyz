@@ -15,7 +15,7 @@ export default async function FoodPage({ params }: PageProps<"/nutrition/foods/[
   const { id: _id, userId: _u, archived: _a, createdAt: _c, updatedAt: _up, ...initial } = f;
   return (
     <div className="max-w-2xl space-y-5">
-      <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase leading-none truncate">{f.name}</h1>
+      <h1 className="heading text-4xl sm:text-5xl font-bold leading-none truncate">{f.name}</h1>
       <FoodForm id={f.id} initial={initial} />
     </div>
   );

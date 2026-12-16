@@ -197,7 +197,7 @@ function QuickCreate({
         <IconButton label="Retour" size="lg" onClick={onBack}>
           <ArrowLeft className="h-5 w-5" />
         </IconButton>
-        <h2 className="font-display text-xl font-bold uppercase">Nouvel exo</h2>
+        <h2 className="heading text-xl font-bold">Nouvel exo</h2>
       </div>
 
       <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">

@@ -102,7 +102,7 @@ export function FinishSheet({
           <p className="text-kicker text-accent">
             {active ? "Fin de séance" : "Modifier la séance"}
           </p>
-          <h2 className="font-display text-4xl font-extrabold uppercase leading-none">
+          <h2 className="heading text-4xl font-extrabold leading-none">
             {active ? "Bien joué" : "Enregistrer"}
           </h2>
         </div>

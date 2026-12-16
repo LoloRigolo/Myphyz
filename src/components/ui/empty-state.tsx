@@ -20,7 +20,7 @@ export function EmptyState({
           {icon}
         </IconTile>
       )}
-      <h3 className="font-display text-2xl font-semibold uppercase">{title}</h3>
+      <h3 className="heading text-2xl font-semibold">{title}</h3>
       {children && <p className="mt-1.5 max-w-sm text-sm text-muted">{children}</p>}
       {action && <div className="mt-5">{action}</div>}
     </Card>
