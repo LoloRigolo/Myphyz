@@ -24,7 +24,7 @@ export function TopBar({ userName }: { userName: string }) {
   const router = useRouter();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line/70 bg-bg/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-line/70 bg-bg/80 backdrop-blur-xl pt-safe">
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-6 px-4 sm:px-6">
         <Link href="/" aria-label="Accueil">
           <Logo className="text-2xl" />
