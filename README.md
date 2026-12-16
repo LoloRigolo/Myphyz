@@ -31,6 +31,17 @@ pnpm dev
 
 En local, `TURSO_DATABASE_URL=file:local.db` suffit : pas besoin de compte Turso.
 
+## Tests et vérifications
+
+```bash
+pnpm test        # tests unitaires (Vitest), fichiers src/**/*.test.ts
+pnpm test:watch  # en continu pendant le dev
+pnpm lint        # ESLint, zéro avertissement toléré
+pnpm check       # lint + types + tests, comme la CI
+```
+
+Chaque pull request vers `dev` ou `main` lance `.github/workflows/ci.yml` : lint, types, tests unitaires et build. Les déploiements (preprod sur `dev`, prod sur `main`) relancent les mêmes vérifications avant de publier.
+
 ## Base de données
 
 | Commande | Rôle |

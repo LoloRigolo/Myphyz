@@ -1,0 +1,60 @@
+name: CI
+
+# Vérifie chaque pull request vers dev ou main : lint, types, tests unitaires et build.
+# Réutilisé par les workflows de déploiement (sans le build, que Vercel refait).
+on:
+  pull_request:
+    branches: [dev, main]
+  workflow_call:
+    inputs:
+      build:
+        description: Lancer aussi le build Next.js
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, types & tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Types
+        run: pnpm typecheck
+      - name: Tests unitaires
+        run: pnpm test
+
+  build:
+    name: Build
+    # sur une PR toujours ; appelé par un déploiement seulement si demandé
+    if: github.event_name == 'pull_request' || inputs.build
+    runs-on: ubuntu-latest
+    env:
+      # base SQLite jetable : le build applique les migrations dessus, jamais sur Turso
+      TURSO_DATABASE_URL: file:ci.db
+      BETTER_AUTH_SECRET: ci-only-not-a-secret-0123456789abcdef
+      BETTER_AUTH_URL: http://localhost:3000
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
