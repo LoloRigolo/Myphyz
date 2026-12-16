@@ -87,13 +87,18 @@ export function cleanMicros(m: Partial<Record<string, number | null | undefined>
   return Object.keys(out).length ? out : null;
 }
 
+/** Valeur numérique d'une fiche Open Food Facts (« 0,45 » accepté) ; null si vide, illisible ou négative. */
+export function offNumber(v: unknown): number | null {
+  const x = typeof v === "string" ? (v.trim() ? Number(v.trim().replace(",", ".")) : NaN) : typeof v === "number" ? v : NaN;
+  return Number.isFinite(x) && x >= 0 ? x : null;
+}
+
 /** Nutriments Open Food Facts (en g pour 100 g) → micros dans l'unité de chaque nutriment. */
 export function microsFromOff(nutriments: Record<string, unknown>): Micros | null {
   const out: Record<string, number> = {};
   for (const k of MICRO_KEYS) {
-    const raw = nutriments[`${MICROS[k].off}_100g`];
-    const g = typeof raw === "string" ? Number(raw.replace(",", ".")) : typeof raw === "number" ? raw : NaN;
-    if (!Number.isFinite(g) || g < 0) continue;
+    const g = offNumber(nutriments[`${MICROS[k].off}_100g`]);
+    if (g === null) continue;
     const v = g * PER_GRAM[MICROS[k].unit];
     // arrondi à 3 chiffres significatifs, sans dépasser le plafond
     out[k] = Math.min(microMax(k), Number(v.toPrecision(3)));

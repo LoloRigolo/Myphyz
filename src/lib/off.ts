@@ -1,5 +1,5 @@
 import "server-only";
-import { microsFromOff } from "./micros";
+import { microsFromOff, offNumber } from "./micros";
 import type { FoodInput } from "./validation";
 
 /**
@@ -47,10 +47,7 @@ async function get(url: string) {
   return res.json();
 }
 
-const n = (v: unknown) => {
-  const x = typeof v === "string" ? Number(v.replace(",", ".")) : typeof v === "number" ? v : NaN;
-  return Number.isFinite(x) && x >= 0 ? x : null;
-};
+const n = offNumber;
 const round = (x: number, d = 1) => Math.round(x * 10 ** d) / 10 ** d;
 const clamp = (x: number | null, max: number) => (x === null ? null : Math.min(max, round(x)));
 
