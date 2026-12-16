@@ -4,8 +4,7 @@ import { ArrowDown, ArrowUp, Check, Plus, StickyNote, Trash2 } from "lucide-reac
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ExercisePicker, type PickerExercise } from "@/components/exercise-picker";
-import { NumInput } from "@/components/num-input";
-import { Button, Card, cn, Input } from "@/components/ui";
+import { Button, Card, cn, Input, NumInput } from "@/components/ui";
 import { FinishSheet } from "@/components/workout/finish-sheet";
 import { type Rest, RestTimer } from "@/components/workout/rest-timer";
 import {

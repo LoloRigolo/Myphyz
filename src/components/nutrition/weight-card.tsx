@@ -3,8 +3,7 @@
 import { Scale } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { NumInput } from "@/components/num-input";
-import { Button, Card } from "@/components/ui";
+import { Button, Card, NumInput } from "@/components/ui";
 import { logWeight } from "@/lib/actions/nutrition";
 import { fmt } from "@/lib/nutrition";
 

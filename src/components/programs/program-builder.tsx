@@ -4,8 +4,7 @@ import { ArrowDown, ArrowUp, Copy, Minus, Play, Plus, StickyNote, Trash2 } from 
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { ExercisePicker, type PickerExercise } from "@/components/exercise-picker";
-import { NumInput } from "@/components/num-input";
-import { Button, Card, cn, EmptyState, Field, Input, Textarea } from "@/components/ui";
+import { Button, Card, cn, EmptyState, Field, Input, NumInput, Textarea } from "@/components/ui";
 import { deleteProgram, duplicateProgram, saveProgram } from "@/lib/actions/programs";
 import { startWorkout } from "@/lib/actions/workouts";
 import {

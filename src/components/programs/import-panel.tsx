@@ -3,8 +3,7 @@
 import { FileUp, Sparkles, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
-import { CopyButton } from "@/components/copy-button";
-import { Badge, Button, Card, Textarea } from "@/components/ui";
+import { Badge, Button, Card, CopyButton, Textarea } from "@/components/ui";
 import { importPrograms, type ImportPreview, previewImport } from "@/lib/actions/import";
 
 export function ImportPanel({ prompt }: { prompt: string }) {

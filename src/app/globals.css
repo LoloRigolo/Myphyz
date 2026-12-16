@@ -1,31 +1,6 @@
 @import "tailwindcss";
-
-@theme {
-  --color-bg: #0b0c0e;
-  --color-surface: #14161a;
-  --color-surface-2: #1c1f25;
-  --color-surface-3: #262a31;
-  --color-line: #2a2e36;
-  --color-fg: #f2f3f5;
-  --color-muted: #8d939e;
-  --color-faint: #5b616c;
-  --color-accent: #c6f432;
-  --color-accent-strong: #d8ff4f;
-  --color-accent-ink: #0b0c0e;
-  --color-danger: #ff5a5f;
-  --color-warn: #ffb547;
-  --color-info: #5ab0ff;
-  /* macros : slots catégoriels 1-3 validés sur fond sombre */
-  --color-protein: #338ced;
-  --color-carbs: #e76624;
-  --color-fat: #00a888;
-
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-barlow), var(--font-geist-sans), sans-serif;
-
-  --radius-card: 1.125rem;
-}
+/* Réglages visuels (couleurs, arrondis, ombres, styles de texte) */
+@import "../styles/theme.css";
 
 @layer base {
   html {
@@ -81,4 +56,9 @@
     linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
   background-size: 36px 36px;
+}
+
+/* Halo de marque en haut des pages d'auth */
+@utility bg-glow {
+  background-image: radial-gradient(60% 50% at 20% 10%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%);
 }

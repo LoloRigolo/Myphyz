@@ -2,8 +2,7 @@ import { and, asc, countDistinct, eq, gte, isNotNull, max, sql } from "drizzle-o
 import { Crown, Users } from "lucide-react";
 import Link from "next/link";
 import { FeedRow } from "@/components/friends/feed-item";
-import { Avatar } from "@/components/nav";
-import { Card, cn, EmptyState, PageHeader } from "@/components/ui";
+import { Avatar, Card, cn, EmptyState, PageHeader } from "@/components/ui";
 import { db } from "@/db";
 import { user, workout, workoutExercise, workoutSet } from "@/db/schema";
 import { relativeDay, startOfWeek } from "@/lib/dates";

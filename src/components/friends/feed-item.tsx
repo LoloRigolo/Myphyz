@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Avatar } from "@/components/nav";
 import { durationMinutes, formatMinutes, relativeDay } from "@/lib/dates";
 import { formatVolume } from "@/lib/metrics";
 import type { FeedItem } from "@/lib/queries";
+import { Avatar } from "@/components/ui";
 
 const RATING = ["", "😵", "😮‍💨", "🙂", "💪", "🔥"];
 
